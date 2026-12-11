@@ -38,7 +38,7 @@ button{-webkit-tap-highlight-color:transparent}
 .nav{display:flex;gap:6px;overflow-x:auto;padding-top:8px;scrollbar-width:thin}
 .nav a{flex:none;font-size:14px;color:var(--mute);text-decoration:none;padding:10px 12px;border-radius:8px;border:1px solid var(--line);white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
 .nav a:hover{color:var(--ink);border-color:var(--acc)}
-section.cat{padding:28px 0 8px}
+section.cat{padding:28px 0 8px;scroll-margin-top:96px}
 section.cat h2{font-size:clamp(22px,2.4vw,28px);margin-bottom:6px}
 section.cat .lead{color:var(--mute);margin:0 0 14px;font-size:15px}
 h2 .cnt{font:500 14px "Noto Sans KR",sans-serif;color:var(--mute);margin-left:8px;white-space:nowrap}
@@ -118,6 +118,8 @@ svg .pt{font:700 18px "Noto Sans KR",sans-serif;text-anchor:middle;fill:#10201a}
 svg.eight .lab{font-size:17px;stroke-width:5px}
 @media(prefers-reduced-motion:no-preference){svg .run{animation:dash 1.2s linear infinite}}
 @keyframes dash{to{stroke-dashoffset:-40}}
+@media(prefers-reduced-motion:no-preference){svg.eight .run{animation-name:dash8}}
+@keyframes dash8{to{stroke-dashoffset:-30}}
 
 /* ---------- 나의 학습 현황 ---------- */
 .prog{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px}
