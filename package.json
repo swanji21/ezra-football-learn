@@ -5,11 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "node scripts/build-fonts.mjs",
     "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
     "check": "node scripts/check-diagrams.ts",
     "test": "node scripts/test-progress.ts && node scripts/check-diagrams.ts",
-    "preview": "vite preview",
-    "typecheck": "tsc -b"
+    "icons": "node scripts/make-icons.mjs",
+    "fonts": "node scripts/build-fonts.mjs"
   },
   "dependencies": {
     "firebase": "^13.5.0",
@@ -18,10 +21,15 @@
     "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
+    "@expo-google-fonts/black-han-sans": "^0.4.1",
+    "@expo-google-fonts/noto-sans-kr": "^0.4.4",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "sharp": "^0.35.6",
+    "subset-font": "^2.10.0",
     "typescript": "^7.0.2",
-    "vite": "^8.4.2"
+    "vite": "^8.4.2",
+    "vite-plugin-pwa": "^2.0.0"
   }
 }

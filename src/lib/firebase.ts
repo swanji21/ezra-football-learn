@@ -1,34 +1,28 @@
+// Firebase 는 첫 화면을 그린 뒤 따로 불러온다(auth.ts 의 import('./firebase')). 첫 화면이 가볍게 뜬다.
 import { initializeApp } from 'firebase/app';
-import { getAuth, GoogleAuthProvider, type Auth } from 'firebase/auth';
-import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, type Firestore } from 'firebase/firestore';
+import { getAuth, GoogleAuthProvider } from 'firebase/auth';
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager } from 'firebase/firestore';
+import { firebaseConfig } from './env';
 
-const env = import.meta.env;
-const config = {
-  apiKey: env.VITE_FIREBASE_API_KEY,
-  authDomain: env.VITE_FIREBASE_AUTH_DOMAIN,
-  projectId: env.VITE_FIREBASE_PROJECT_ID,
-  storageBucket: env.VITE_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: env.VITE_FIREBASE_MESSAGING_SENDER_ID,
-  appId: env.VITE_FIREBASE_APP_ID,
-};
+const app = initializeApp(firebaseConfig);
+export const auth = getAuth(app);
+// 오프라인 지속성: 지하철 등에서 쌓인 쓰기가 연결되면 올라간다. 여러 탭이 같은 캐시를 쓴다.
+export const db = initializeFirestore(app, {
+  localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }),
+  ignoreUndefinedProperties: true,
+});
+export const google = new GoogleAuthProvider();
+google.setCustomParameters({ prompt: 'select_account' });
 
-/** .env.local 에 Firebase 설정이 있으면 true. 없으면 로그인 없이 기기 저장만 한다. */
-export const firebaseReady = !!(config.apiKey && config.projectId);
-
-let auth: Auth | null = null;
-let db: Firestore | null = null;
-let google: GoogleAuthProvider | null = null;
-
-if (firebaseReady) {
-  const app = initializeApp(config);
-  auth = getAuth(app);
-  // 오프라인 지속성: 지하철 등에서 쌓인 쓰기가 연결되면 올라간다. 여러 탭이 같은 캐시를 쓴다.
-  db = initializeFirestore(app, {
-    localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }),
-    ignoreUndefinedProperties: true,
-  });
-  google = new GoogleAuthProvider();
-  google.setCustomParameters({ prompt: 'select_account' });
-}
-
-export { auth, db, google };
+export { doc, onSnapshot, serverTimestamp, setDoc } from 'firebase/firestore';
+export {
+  createUserWithEmailAndPassword,
+  getRedirectResult,
+  onAuthStateChanged,
+  sendPasswordResetEmail,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signInWithRedirect,
+  signOut,
+  updateProfile,
+} from 'firebase/auth';

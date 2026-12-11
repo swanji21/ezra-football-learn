@@ -4,8 +4,7 @@
 // - 로그인 중: 바뀔 때마다 localStorage(계정별 캐시)에 바로 저장, Firestore 에는 1.5초 디바운스 후
 //   문서마다 한 번에 하나씩 순서대로 쓴다. Firestore 오프라인 지속성이 끊긴 동안의 쓰기를 모아 두었다가 올린다.
 // - 다른 기기의 변경은 onSnapshot 으로 받아 합친다.
-import { doc, onSnapshot, serverTimestamp, setDoc, type Unsubscribe } from 'firebase/firestore';
-import { db } from '../firebase';
+import type { Unsubscribe } from 'firebase/firestore';
 import type { ModuleKey } from '../../content/types';
 import { blank, markItem, merge, normalize, recordAnswer, resetProgress, same, type Progress } from './model';
 
@@ -70,12 +69,19 @@ const timers: Partial<Record<ModuleKey, ReturnType<typeof setTimeout>>> = {};
 const chains: Record<ModuleKey, Promise<unknown>> = { fifa: Promise.resolve(), laws: Promise.resolve(), eight: Promise.resolve() };
 const inflight = { n: 0 };
 let unsubs: Unsubscribe[] = [];
+
+/** Firebase 모듈(늦게 불러옴). auth.ts 가 불러온 뒤 attachFirebase 로 넘긴다 */
+type Fb = typeof import('../firebase');
+let fb: Fb | null = null;
+export const attachFirebase = (m: Fb) => {
+  fb = m;
+};
 let lastWritten: Partial<Record<ModuleKey, Progress>> = {};
 
-const docRef = (uid: string, m: ModuleKey) => doc(db!, 'users', uid, 'progress', m);
+const docRef = (uid: string, m: ModuleKey) => fb!.doc(fb!.db, 'users', uid, 'progress', m);
 
 function scheduleWrite(m: ModuleKey, now = false) {
-  if (!db || !snap.account) return;
+  if (!fb || !snap.account) return;
   clearTimeout(timers[m]);
   if (now) return enqueue(m);
   timers[m] = setTimeout(() => enqueue(m), WRITE_DELAY);
@@ -84,7 +90,7 @@ function scheduleWrite(m: ModuleKey, now = false) {
 
 function enqueue(m: ModuleKey) {
   const acc = snap.account;
-  if (!db || !acc) return;
+  if (!fb || !acc) return;
   delete timers[m];
   const uid = acc.uid;
   chains[m] = chains[m].then(async () => {
@@ -96,7 +102,7 @@ function enqueue(m: ModuleKey) {
       // 오프라인이면 setDoc 은 서버 확인까지 끝나지 않지만, 쓰기는 이미 로컬 대기열에 들어가 순서대로 올라간다.
       // 다음 쓰기가 막히지 않도록 일정 시간만 기다린다.
       await Promise.race([
-        setDoc(docRef(uid, m), { ...p, updatedAt: serverTimestamp() }).then(() => (lastWritten[m] = p)),
+        fb!.setDoc(docRef(uid, m), { ...p, updatedAt: fb!.serverTimestamp() }).then(() => (lastWritten[m] = p)),
         new Promise((r) => setTimeout(r, 4000)),
       ]);
     } catch (e) {
@@ -162,12 +168,12 @@ export function setAccount(acc: Account | null) {
       /* */
     }
   }
-  set({ account: acc, progress, loaded: false, sync: db ? 'loading' : 'local' });
-  if (!db) return;
+  set({ account: acc, progress, loaded: false, sync: fb ? 'loading' : 'local' });
+  if (!fb) return;
 
   const got = new Set<ModuleKey>();
   for (const m of MODULE_KEYS) {
-    const u = onSnapshot(
+    const u = fb.onSnapshot(
       docRef(acc.uid, m),
       { includeMetadataChanges: false },
       (s) => {

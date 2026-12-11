@@ -194,3 +194,12 @@ svg.eight .lab{font-size:17px;stroke-width:5px}
 .form input:focus{outline:2px solid var(--acc);outline-offset:1px}
 .msg{margin:12px 0 0;color:var(--red);font-size:15px}.msg.ok{color:var(--acc)}
 .btn:disabled{opacity:.6;cursor:default}
+
+/* ---------- PWA: 설치 안내·업데이트 ---------- */
+.install{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:60;width:min(560px,calc(100% - 20px));display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;align-items:start;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 8px 28px rgba(0,0,0,.22)}
+.install img{border-radius:10px}
+.install p{margin:0;font-size:14.5px;line-height:1.5}
+.install p b:first-child{display:block;font-size:15.5px;margin-bottom:2px}
+.install-btns{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
+.toast.update{bottom:calc(var(--tabh) + env(safe-area-inset-bottom,0px) + 84px)}
+.loading{min-height:60vh}

@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { authMessage, resetPassword, signInEmail, signInGoogle, signOut, signUpEmail } from '../lib/auth';
-import { firebaseReady } from '../lib/firebase';
+import { firebaseReady } from '../lib/env';
 import { useLearn } from '../lib/progress/useProgress';
 
 type Mode = 'in' | 'up' | 'reset';

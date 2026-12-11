@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import { startAuth } from './lib/auth';
+import './styles/fonts.css';
 import './styles/global.css';
 
 startAuth();

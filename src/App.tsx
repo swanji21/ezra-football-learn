@@ -1,12 +1,16 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import TabBar from './components/TabBar';
 import Home from './pages/Home';
-import Fifa from './pages/Fifa';
-import Laws from './pages/Laws';
-import Eight from './pages/Eight';
-import Me from './pages/Me';
-import Login from './pages/Login';
+import InstallHint from './components/InstallHint';
+import UpdateToast from './components/UpdateToast';
+
+// 모듈 화면은 따로 나눠 불러온다(홈이 먼저 가볍게 뜬다). 서비스 워커가 모두 미리 캐시하므로 오프라인에서도 열린다.
+const Fifa = lazy(() => import('./pages/Fifa'));
+const Laws = lazy(() => import('./pages/Laws'));
+const Eight = lazy(() => import('./pages/Eight'));
+const Me = lazy(() => import('./pages/Me'));
+const Login = lazy(() => import('./pages/Login'));
 
 const TITLES: Record<string, string> = {
   '': '에스라 축구 학습',
@@ -28,6 +32,7 @@ export default function App() {
 
   return (
     <>
+      <Suspense fallback={<div className="loading" aria-busy="true" />}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/fifa" element={<Fifa />} />
@@ -40,7 +45,10 @@ export default function App() {
         <Route path="/login" element={<Login />} />
         <Route path="*" element={<Home />} />
       </Routes>
+      </Suspense>
       <TabBar />
+      <InstallHint />
+      <UpdateToast />
     </>
   );
 }

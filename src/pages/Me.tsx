@@ -4,7 +4,7 @@ import { dayKey, openWrong, streakOf } from '../lib/progress/model';
 import { allDays } from '../lib/progress/summary';
 import { syncText, useLearn } from '../lib/progress/useProgress';
 import { signOut } from '../lib/auth';
-import { firebaseReady } from '../lib/firebase';
+import { firebaseReady } from '../lib/env';
 
 const WEEKS = 6;
 const WD = ['일', '월', '화', '수', '목', '금', '토'];

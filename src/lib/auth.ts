@@ -1,48 +1,55 @@
-import {
-  createUserWithEmailAndPassword,
-  getRedirectResult,
-  onAuthStateChanged,
-  sendPasswordResetEmail,
-  signInWithEmailAndPassword,
-  signInWithPopup,
-  signInWithRedirect,
-  signOut as fbSignOut,
-  updateProfile,
-} from 'firebase/auth';
-import { auth, google } from './firebase';
-import { setAccount } from './progress/store';
+import { firebaseReady } from './env';
+import { attachFirebase, setAccount } from './progress/store';
 
-/** 앱 시작 시 한 번: 로그인 상태를 학습 기록 저장소에 연결 */
-export function startAuth() {
-  if (!auth) return;
-  getRedirectResult(auth).catch(() => {});
-  onAuthStateChanged(auth, (u) => setAccount(u ? { uid: u.uid, email: u.email, name: u.displayName } : null));
-}
-
-const need = () => {
-  if (!auth) throw new Error('로그인 설정이 없습니다(.env.local).');
-  return auth;
+/** Firebase 모듈은 필요할 때 한 번만 불러온다 */
+let loading: Promise<typeof import('./firebase')> | null = null;
+const load = () => {
+  if (!firebaseReady) return Promise.reject(new Error('로그인 설정이 없습니다(.env.local).'));
+  return (loading ??= import('./firebase'));
 };
 
+/** 앱 시작 시 한 번: Firebase 를 불러와 로그인 상태를 학습 기록 저장소에 연결 */
+export function startAuth() {
+  if (!firebaseReady) return;
+  load()
+    .then((fb) => {
+      attachFirebase(fb);
+      fb.getRedirectResult(fb.auth).catch(() => {});
+      fb.onAuthStateChanged(fb.auth, (u) => setAccount(u ? { uid: u.uid, email: u.email, name: u.displayName } : null));
+    })
+    .catch((e) => console.warn('[로그인] Firebase를 불러오지 못했습니다', e));
+}
+
 export async function signInGoogle() {
-  const a = need();
+  const fb = await load();
   try {
-    await signInWithPopup(a, google!);
+    await fb.signInWithPopup(fb.auth, fb.google);
   } catch (e) {
     const code = (e as { code?: string }).code;
     // 팝업을 막는 환경(홈 화면 앱 등)에서는 페이지 이동 방식으로
-    if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') return signInWithRedirect(a, google!);
+    if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') return fb.signInWithRedirect(fb.auth, fb.google);
     throw e;
   }
 }
-export const signInEmail = (email: string, pw: string) => signInWithEmailAndPassword(need(), email, pw);
+export async function signInEmail(email: string, pw: string) {
+  const fb = await load();
+  return fb.signInWithEmailAndPassword(fb.auth, email, pw);
+}
 export async function signUpEmail(email: string, pw: string, name: string) {
-  const c = await createUserWithEmailAndPassword(need(), email, pw);
-  if (name) await updateProfile(c.user, { displayName: name });
+  const fb = await load();
+  const c = await fb.createUserWithEmailAndPassword(fb.auth, email, pw);
+  if (name) await fb.updateProfile(c.user, { displayName: name });
   return c;
 }
-export const resetPassword = (email: string) => sendPasswordResetEmail(need(), email);
-export const signOut = () => (auth ? fbSignOut(auth) : Promise.resolve());
+export async function resetPassword(email: string) {
+  const fb = await load();
+  return fb.sendPasswordResetEmail(fb.auth, email);
+}
+export async function signOut() {
+  if (!firebaseReady) return;
+  const fb = await load();
+  return fb.signOut(fb.auth);
+}
 
 /** Firebase 오류 코드 → 안내 문구 */
 export function authMessage(e: unknown): string {
