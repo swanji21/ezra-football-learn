@@ -1,39 +1,29 @@
-import { useCallback, useMemo } from 'react';
+import { useMemo } from 'react';
 import ModuleHeader from '../components/ModuleHeader';
 import Board, { Key, type BoardItem } from '../components/Board';
 import Card, { Tag } from '../components/Card';
 import Tools from '../components/Tools';
-import Quiz, { shuffle, type QQuestion } from '../components/Quiz';
-import { FIFA_CATS, FIFA_CHIPS, FIFA_FIRST, FIFA_FLOW, FIFA_QUIZ_EXCLUDE, FIFA_TERMS } from '../content/fifa';
-import type { FifaTerm } from '../content/types';
+import Quiz from '../components/Quiz';
+import { randomFifaQuestion } from '../lib/quiz';
+import { FIFA_CATS, FIFA_CHIPS, FIFA_FIRST, FIFA_FLOW, FIFA_TERMS } from '../content/fifa';
 import { FIFA_DIAGRAMS } from '../diagrams/fifa';
 import { matches, useModuleView } from '../lib/useModuleView';
+import { useModuleLearning } from '../lib/useModuleLearning';
+import ProgressPanel from '../components/ProgressPanel';
+import ResumeToast from '../components/ResumeToast';
+import SecCount from '../components/SecCount';
 
 const BOARD: Record<string, BoardItem> = Object.fromEntries(FIFA_TERMS.map((t) => [t.id, { title: t.ko, en: t.en, desc: t.def, dg: t.dg }]));
 const CHIPS = FIFA_CHIPS.map((c) => ({ id: c.id, label: c.label ?? FIFA_TERMS.find((t) => t.id === c.id)!.ko }));
 const N_DG = FIFA_TERMS.filter((t) => t.dg).length;
 
-/** 퀴즈: 정의를 보고 용어 맞히기. 오답 보기는 같은 분류에서 고른다(원본 규칙). */
-const POOL = FIFA_TERMS.filter((t) => !t.nameOnly && !FIFA_QUIZ_EXCLUDE.includes(t.id));
-const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-export function fifaQuestion(cur: FifaTerm): QQuestion {
-  const same = POOL.filter((t) => t !== cur && t.cat === cur.cat && t.ko !== cur.ko);
-  const others = shuffle(same.length >= 3 ? same : POOL.filter((t) => t !== cur)).slice(0, 3);
-  const opts = shuffle([cur, ...others]);
-  return {
-    id: 'q-' + cur.id,
-    prompt: cur.def.replace(new RegExp(esc(cur.ko.split(' ')[0]), 'g'), '○○'),
-    options: opts.map((t) => ({ key: t.id, label: t.ko, sub: t.en })),
-    answer: cur.id,
-  };
-}
-const makeQuestion = () => fifaQuestion(POOL[Math.floor(Math.random() * POOL.length)]);
 
 export default function Fifa() {
   const v = useModuleView(BOARD, FIFA_FIRST);
   const { q, show, on } = v;
 
-  const onCard = useCallback((id: string) => show(id, true), [show]);
+  const L = useModuleLearning('fifa', v, randomFifaQuestion);
+  const { onCard, p } = L;
 
   const sections = useMemo(
     () =>
@@ -77,10 +67,11 @@ export default function Fifa() {
             label="용어 검색"
             nav={FIFA_CATS.map((c) => [c.id, c.nav])}
           />
+          <ProgressPanel m="fifa" go={v.go} onReview={L.startReview} />
           {sections.map((s) =>
             s.terms.length ? (
               <section className="cat" id={s.id} key={s.id}>
-                <h2>{s.title}</h2>
+                <h2>{s.title}<SecCount m="fifa" sec={s.id} done={p.done} /></h2>
                 <p className="lead">{s.lead}</p>
                 {s.id === 'frame' && (
                   <div className="flow">
@@ -96,6 +87,7 @@ export default function Fifa() {
                       en={t.en}
                       dg={!!t.dg}
                       on={on === t.id}
+                      done={!!p.done[t.id]}
                       onSelect={onCard}
                       tag={t.nameOnly ? <Tag kind="n">명칭만 공개</Tag> : t.dg ? <Tag kind="d">그림 보기</Tag> : null}
                     >
@@ -110,7 +102,7 @@ export default function Fifa() {
         </main>
       </div>
 
-      <Quiz title="정의를 보고 용어를 맞혀 보세요" nextLabel="다음 문제" make={makeQuestion} />
+      <Quiz key={L.quiz.key} make={L.quiz.make} onAnswer={L.quiz.onAnswer} mode={L.quiz.mode} endText={L.quiz.endText} extra={L.quiz.extra} title="정의를 보고 용어를 맞혀 보세요" nextLabel="다음 문제" />
 
       <footer className="band">
         <p>정의는 FIFA 원문을 한국어로 옮긴 것이며, 점선 태그 ‘명칭만 공개’는 FIFA 자료에 이름만 있고 정의가 공개되지 않은 항목입니다. 그림은 개념 이해를 위한 예시 배치(상대 4-4-2)입니다.</p>
@@ -121,6 +113,7 @@ export default function Fifa() {
           <a href="https://www.fifatrainingcentre.com/en/game/performance-analysis/football-language-analysis/the-fifa-football-language.php">The FIFA Football Language</a>
         </p>
       </footer>
+      <ResumeToast scope="fifa" last={p.last} onGo={() => p.last && v.go(p.last.id)} />
     </>
   );
 }

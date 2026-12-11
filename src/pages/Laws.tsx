@@ -3,7 +3,12 @@ import ModuleHeader from '../components/ModuleHeader';
 import Board, { Key, type BoardItem } from '../components/Board';
 import Card, { Tag } from '../components/Card';
 import Tools from '../components/Tools';
-import Quiz, { shuffle } from '../components/Quiz';
+import Quiz from '../components/Quiz';
+import { shuffle } from '../lib/quiz';
+import { useModuleLearning } from '../lib/useModuleLearning';
+import ProgressPanel from '../components/ProgressPanel';
+import ResumeToast from '../components/ResumeToast';
+import SecCount from '../components/SecCount';
 import { fixedQuestion } from '../lib/quiz';
 import StackTable from '../components/StackTable';
 import { FOUL_CARDS, GLOSSARY, LAWS, LAWS_BOARD_EXTRA, LAWS_CHIPS, LAWS_FIRST, LAWS_NEW, LAWS_QUIZ, RESTART, SEVERITY } from '../content/laws';
@@ -25,7 +30,6 @@ const tagOf = (dg: string, t?: 'opt' | 'new') =>
 export default function Laws() {
   const v = useModuleView(BOARD, LAWS_FIRST);
   const { q, show, on } = v;
-  const onCard = useCallback((id: string) => show(id, true), [show]);
 
   // 퀴즈: 15문항을 섞어 차례로 낸다
   const order = useRef<QuizItem[]>([]);
@@ -33,6 +37,9 @@ export default function Laws() {
     if (!order.current.length) order.current = shuffle(LAWS_QUIZ);
     return fixedQuestion(order.current.pop()!);
   }, []);
+
+  const L = useModuleLearning('laws', v, make);
+  const { onCard, p } = L;
 
   const news = LAWS_NEW.filter((n) => matches(q, n.title, n.en, n.body, n.opt ? '대회 선택' : n.dg ? '그림 보기' : ''));
   const laws = LAWS.filter((l) => matches(q, `제${l.no}조`, l.title, l.en, l.summary, l.points, l.dg ? '그림 보기' : ''));
@@ -75,14 +82,15 @@ export default function Laws() {
             label="규칙 검색"
             nav={[['new', '2026/27 변경'], ['laws', '17개 조항'], ['restart', '재개 방법 표'], ['foul', '반칙과 징계'], ['gloss', '공식 용어집'], ['quiz', '상황 퀴즈']]}
           />
+          <ProgressPanel m="laws" go={v.go} onReview={L.startReview} />
 
           {news.length > 0 && (
             <section className="cat" id="new">
-              <h2>2026/27 시즌에는 경기 흐름과 선수 행동 규정이 강화되었다</h2>
+              <h2>2026/27 시즌에는 경기 흐름과 선수 행동 규정이 강화되었다<SecCount m="laws" sec="new" done={p.done} /></h2>
               <p className="lead">2026년 7월 1일 시행. 2026 북중미 월드컵에서 처음 적용되었습니다.</p>
               <div className="cards">
                 {news.map((n) => (
-                  <Card key={n.id} id={n.id} title={n.title} en={n.en} dg={!!n.dg} on={on === n.id} onSelect={onCard} tag={tagOf(n.dg, n.opt ? 'opt' : undefined)}>
+                  <Card key={n.id} id={n.id} title={n.title} en={n.en} dg={!!n.dg} on={on === n.id} done={!!p.done[n.id]} onSelect={onCard} tag={tagOf(n.dg, n.opt ? 'opt' : undefined)}>
                     <p>{n.body}</p>
                   </Card>
                 ))}
@@ -92,11 +100,11 @@ export default function Laws() {
 
           {laws.length > 0 && (
             <section className="cat" id="laws">
-              <h2>경기 규칙은 17개 조항으로 이루어진다</h2>
+              <h2>경기 규칙은 17개 조항으로 이루어진다<SecCount m="laws" sec="laws" done={p.done} /></h2>
               <p className="lead">각 조항의 핵심 숫자와 재개 방법만 추렸습니다.</p>
               <div className="cards">
                 {laws.map((l) => (
-                  <Card key={l.id} id={l.id} title={l.title} en={l.en} pre={<span className="no">제{l.no}조</span>} dg={!!l.dg} on={on === l.id} onSelect={onCard} tag={tagOf(l.dg)}>
+                  <Card key={l.id} id={l.id} title={l.title} en={l.en} pre={<span className="no">제{l.no}조</span>} dg={!!l.dg} on={on === l.id} done={!!p.done[l.id]} onSelect={onCard} tag={tagOf(l.dg)}>
                     <p>{l.summary}</p>
                     <ul>{l.points.map((x) => <li key={x}>{x}</li>)}</ul>
                   </Card>
@@ -115,7 +123,7 @@ export default function Laws() {
 
           {sev.length + fouls.length > 0 && (
             <section className="cat" id="foul">
-              <h2>반칙의 강도가 카드 색을 정한다</h2>
+              <h2>반칙의 강도가 카드 색을 정한다<SecCount m="laws" sec="foul" done={p.done} /></h2>
               <p className="lead">직접 프리킥 반칙(차징·차기·밀기·태클 등)은 세 단계로 평가합니다.</p>
               {sev.length > 0 && (
                 <div className="scale">
@@ -131,7 +139,7 @@ export default function Laws() {
               )}
               <div className="cards">
                 {fouls.map((c) => (
-                  <Card key={c.id} id={c.id} title={c.title} en={c.en} dg={!!c.dg} on={on === c.id} onSelect={onCard}>
+                  <Card key={c.id} id={c.id} title={c.title} en={c.en} dg={!!c.dg} on={on === c.id} done={!!p.done[c.id]} onSelect={onCard}>
                     {Array.isArray(c.body) ? <ul>{c.body.map((x) => <li key={x}>{x}</li>)}</ul> : <p>{c.body}</p>}
                   </Card>
                 ))}
@@ -141,11 +149,11 @@ export default function Laws() {
 
           {gloss.length > 0 && (
             <section className="cat" id="gloss">
-              <h2>IFAB 공식 용어집은 판정 언어를 하나로 맞춘다</h2>
+              <h2>IFAB 공식 용어집은 판정 언어를 하나로 맞춘다<SecCount m="laws" sec="gloss" done={p.done} /></h2>
               <p className="lead">규칙서 부록 ‘Football terms’의 정의를 한국어로 옮겼습니다.</p>
               <div className="cards">
                 {gloss.map((g) => (
-                  <Card key={g.id} id={g.id} title={g.ko} en={g.en} on={on === g.id} onSelect={onCard}>
+                  <Card key={g.id} id={g.id} title={g.ko} en={g.en} on={on === g.id} done={!!p.done[g.id]} onSelect={onCard}>
                     <p>{g.def}</p>
                   </Card>
                 ))}
@@ -157,7 +165,7 @@ export default function Laws() {
         </main>
       </div>
 
-      <Quiz title="이 상황, 주심은 어떻게 판정할까요" nextLabel="다음 상황" make={make} showWhy />
+      <Quiz key={L.quiz.key} title="이 상황, 주심은 어떻게 판정할까요" nextLabel="다음 상황" make={L.quiz.make} onAnswer={L.quiz.onAnswer} mode={L.quiz.mode} endText={L.quiz.endText} extra={L.quiz.extra} showWhy />
 
       <footer className="band">
         <p>규칙 원문을 한국어로 요약한 학습용 자료입니다. 실제 판정과 대회 운영은 IFAB 원문과 각 대회 규정(대회 선택 사항 포함)을 따릅니다. 점선 태그 ‘대회 선택’은 대회가 채택해야 적용되는 항목입니다. 그림의 선수 배치는 예시입니다.</p>
@@ -168,6 +176,7 @@ export default function Laws() {
           <a href="https://inside.fifa.com/refereeing/media-releases/ifab-introduces-further-measures-improve-match-flow-player-behaviour">FIFA 발표(2026.2)</a>
         </p>
       </footer>
+      <ResumeToast scope="laws" last={p.last} onGo={() => p.last && v.go(p.last.id)} />
     </>
   );
 }

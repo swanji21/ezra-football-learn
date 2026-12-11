@@ -140,8 +140,8 @@ svg.eight .lab{font-size:17px;stroke-width:5px}
 .wrong ol{padding-left:20px;margin:6px 0 0}
 
 /* ---------- 알림(이어보기) ---------- */
-.toast{position:fixed;left:50%;bottom:calc(var(--tabh) + env(safe-area-inset-bottom,0px) + 12px);transform:translateX(-50%);z-index:50;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;background:var(--deep);color:#fff;border-radius:14px;padding:10px 12px 10px 16px;box-shadow:0 6px 24px rgba(0,0,0,.25);width:min(560px,calc(100% - 24px));font-size:15px}
-.toast span{flex:1 1 12em}
+.toast{position:fixed;left:50%;bottom:calc(var(--tabh) + env(safe-area-inset-bottom,0px) + 12px);transform:translateX(-50%);z-index:50;display:flex;gap:10px;align-items:center;flex-wrap:nowrap;justify-content:center;background:var(--deep);color:#fff;border-radius:14px;padding:8px 8px 8px 14px;box-shadow:0 6px 24px rgba(0,0,0,.25);width:min(560px,calc(100% - 24px));font-size:15px}
+.toast span{flex:1 1 auto;line-height:1.35}.toast button{flex:none}
 .toast button{font:500 15px "Noto Sans KR",sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:0;cursor:pointer}
 .toast .go{background:var(--yel);color:#10201a}.toast .x{background:transparent;color:#cfe3d6}
 
@@ -157,3 +157,40 @@ svg.eight .lab{font-size:17px;stroke-width:5px}
 
 @media(max-width:960px){.wrap,.wrap.eight{grid-template-columns:minmax(0,1fr)}.board{position:relative;top:0}.top .in{grid-template-columns:minmax(0,1fr)}.stats{justify-content:flex-start}}
 @media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}svg .lab{font-size:34px}svg.eight .lab{font-size:23px}.cap h3{font-size:22px}.scale{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;white-space:normal;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:400;text-align:left}}
+
+/* ---------- 홈 ---------- */
+.resume{width:100%;justify-content:flex-start;text-align:left;font-size:16px;padding:12px 16px;margin-bottom:16px}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.mod{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;color:inherit;text-decoration:none}
+.mod:hover{border-color:var(--acc)}
+.mod-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.mod h2{font-size:22px}
+.mod .pct{font:400 28px/1 "Black Han Sans",sans-serif;color:var(--acc)}
+.mod p{margin:6px 0 0;font-size:15px;color:var(--mute)}
+.mod-f{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.page .psync a,.prog .psync a{color:var(--acc)}
+
+/* ---------- 내 학습 ---------- */
+.me{display:grid;gap:0}
+.wrong summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--acc);font-weight:500}
+.wrong .btn{margin-top:4px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:420px;margin-top:10px}
+.cal .wd{font-size:12px;color:var(--mute);text-align:center}
+.cal .day{aspect-ratio:1;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;background:var(--line);color:var(--mute)}
+.cal .l1{background:light-dark(#b8e0c6,#1f5a36);color:var(--ink)}
+.cal .l2{background:light-dark(#5fb383,#2f8a54);color:#fff}
+.cal .l3{background:var(--green);color:#fff}
+.cal .future{opacity:.35}
+.cal .today{outline:2px solid var(--acc);outline-offset:1px}
+
+/* ---------- 로그인 ---------- */
+.login .prog{max-width:480px}
+.btn.google{width:100%;background:#fff;color:#1f1f1f;border-color:#dadce0;font-weight:500}
+.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px;margin:16px 0}
+.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
+.form{display:grid;gap:12px}
+.form label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.form input{font:16px "Noto Sans KR",sans-serif;min-height:44px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.form input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.msg{margin:12px 0 0;color:var(--red);font-size:15px}.msg.ok{color:var(--acc)}
+.btn:disabled{opacity:.6;cursor:default}

@@ -3,7 +3,12 @@ import ModuleHeader from '../components/ModuleHeader';
 import Board, { Key, type BoardItem } from '../components/Board';
 import Card, { Tag } from '../components/Card';
 import Tools from '../components/Tools';
-import Quiz, { shuffle } from '../components/Quiz';
+import Quiz from '../components/Quiz';
+import { shuffle } from '../lib/quiz';
+import { useModuleLearning } from '../lib/useModuleLearning';
+import ProgressPanel from '../components/ProgressPanel';
+import ResumeToast from '../components/ResumeToast';
+import SecCount from '../components/SecCount';
 import StackTable from '../components/StackTable';
 import { AGE, COACH, COMPARE, EIGHT_CHIPS, EIGHT_FIRST, EIGHT_QUIZ, FORMATIONS, GK_RULES, LEAGUE, RULES, STUDY } from '../content/eight';
 import type { QuizItem } from '../content/types';
@@ -23,13 +28,15 @@ const studyLine = (d: (typeof STUDY)[number]) =>
 export default function Eight() {
   const v = useModuleView(BOARD, EIGHT_FIRST);
   const { q, show, on } = v;
-  const onCard = useCallback((id: string) => show(id, true), [show]);
 
   const order = useRef<QuizItem[]>([]);
   const make = useCallback(() => {
     if (!order.current.length) order.current = shuffle(EIGHT_QUIZ);
     return fixedQuestion(order.current.pop()!);
   }, []);
+
+  const L = useModuleLearning('eight', v, make);
+  const { onCard, p } = L;
 
   const study = STUDY.filter((d) => matches(q, d.label, studyLine(d)));
   const cmp = COMPARE.filter((r) => matches(q, r.item, r.k8, r.k11));
@@ -73,6 +80,7 @@ export default function Eight() {
             label="검색"
             nav={[['why', '왜 8인제인가'], ['cmp', '11인제와 비교'], ['rules', '8인제 규칙'], ['gk', '골키퍼 특별 규정'], ['coach', '지도자 규정'], ['league', '리그 운영'], ['age', '연령별 경기 형태'], ['form', '대형 예시'], ['quiz', '퀴즈']]}
           />
+          <ProgressPanel m="eight" go={v.go} onReview={L.startReview} />
 
           {study.length > 0 && (
             <section className="cat" id="why">
@@ -109,11 +117,11 @@ export default function Eight() {
 
           {rules.length > 0 && (
             <section className="cat" id="rules">
-              <h2>KFA 8인제 규칙은 13개 조항으로 정리된다</h2>
+              <h2>KFA 8인제 규칙은 13개 조항으로 정리된다<SecCount m="eight" sec="rules" done={p.done} /></h2>
               <p className="lead">KFA 8인제 경기 규칙(2022.12 개정본)과 2026 대회 규정을 합쳐 조항별로 정리했습니다.</p>
               <div className="cards">
                 {rules.map((r) => (
-                  <Card key={r.id} id={r.id} title={r.title} pre={<span className="no">{r.no}조</span>} dg={!!r.dg} on={on === r.id} onSelect={onCard} tag={r.dg ? <Tag kind="d">그림 보기</Tag> : null}>
+                  <Card key={r.id} id={r.id} title={r.title} pre={<span className="no">{r.no}조</span>} dg={!!r.dg} on={on === r.id} done={!!p.done[r.id]} onSelect={onCard} tag={r.dg ? <Tag kind="d">그림 보기</Tag> : null}>
                     <p>{r.summary}</p>
                     <ul>{r.points.map((x) => <li key={x}>{x}</li>)}</ul>
                   </Card>
@@ -124,11 +132,11 @@ export default function Eight() {
 
           {gk.length > 0 && (
             <section className="cat" id="gk">
-              <h2>골키퍼 특별 규정은 짧은 빌드업을 유도한다</h2>
+              <h2>골키퍼 특별 규정은 짧은 빌드업을 유도한다<SecCount m="eight" sec="gk" done={p.done} /></h2>
               <p className="lead">‘유소년 기술발전 특별규정’과 i-League 2026 제16·17조의 내용입니다. 11인제에는 없는 8인제만의 규칙입니다.</p>
               <div className="cards">
                 {gk.map((g) => (
-                  <Card key={g.id} id={g.id} title={g.title} dg={!!g.dg} on={on === g.id} onSelect={onCard} tag={g.dg ? <Tag kind="d">그림 보기</Tag> : <Tag kind="k">확인 필요</Tag>}>
+                  <Card key={g.id} id={g.id} title={g.title} dg={!!g.dg} on={on === g.id} done={!!p.done[g.id]} onSelect={onCard} tag={g.dg ? <Tag kind="d">그림 보기</Tag> : <Tag kind="k">확인 필요</Tag>}>
                     <p>{g.body}</p>
                   </Card>
                 ))}
@@ -138,11 +146,11 @@ export default function Eight() {
 
           {coach.length > 0 && (
             <section className="cat" id="coach">
-              <h2>경기 중 지도는 격려와 짧은 위치 조정만 허용된다</h2>
+              <h2>경기 중 지도는 격려와 짧은 위치 조정만 허용된다<SecCount m="eight" sec="coach" done={p.done} /></h2>
               <p className="lead">아이들이 스스로 판단하며 뛰게 하려는 취지의 규정입니다.</p>
               <div className="cards">
                 {coach.map((c) => (
-                  <Card key={c.id} id={c.id} title={c.title} on={on === c.id} onSelect={onCard}>
+                  <Card key={c.id} id={c.id} title={c.title} on={on === c.id} done={!!p.done[c.id]} onSelect={onCard}>
                     <p>{c.body}</p>
                   </Card>
                 ))}
@@ -168,11 +176,11 @@ export default function Eight() {
 
           {form.length > 0 && (
             <section className="cat" id="form">
-              <h2>8인제 대형은 골키퍼 + 7명을 세 줄로 나눈다</h2>
+              <h2>8인제 대형은 골키퍼 + 7명을 세 줄로 나눈다<SecCount m="eight" sec="form" done={p.done} /></h2>
               <p className="lead">규칙이 아니라 현장에서 자주 쓰는 대형 예시입니다. 카드를 누르면 배치가 그려집니다.</p>
               <div className="cards">
                 {form.map((f) => (
-                  <Card key={f.id} id={f.id} title={f.name} dg on={on === f.id} onSelect={onCard} tag={<Tag kind="d">배치 보기</Tag>}>
+                  <Card key={f.id} id={f.id} title={f.name} dg on={on === f.id} done={!!p.done[f.id]} onSelect={onCard} tag={<Tag kind="d">배치 보기</Tag>}>
                     <p>{f.desc}</p>
                   </Card>
                 ))}
@@ -184,7 +192,7 @@ export default function Eight() {
         </main>
       </div>
 
-      <Quiz title="8인제 경기, 이 상황은 어떻게 될까요" nextLabel="다음 상황" make={make} showWhy />
+      <Quiz key={L.quiz.key} title="8인제 경기, 이 상황은 어떻게 될까요" nextLabel="다음 상황" make={L.quiz.make} onAnswer={L.quiz.onAnswer} mode={L.quiz.mode} endText={L.quiz.endText} extra={L.quiz.extra} showWhy />
 
       <footer className="band">
         <p>KFA 문서를 요약한 학습용 자료입니다. 규칙 문서(2022.12)와 대회 운영 규정(2026)이 다를 때는 대회 규정이 우선하며, 지역 리그는 시간·규격을 조정할 수 있습니다. 출전 전 해당 대회 요강을 꼭 확인하세요. 그림의 박스 너비와 선수 배치는 예시입니다.</p>
@@ -196,6 +204,7 @@ export default function Eight() {
           <a href="https://www.theifab.com/laws/latest/">IFAB Laws of the Game 2026/27</a>
         </p>
       </footer>
+      <ResumeToast scope="eight" last={p.last} onGo={() => p.last && v.go(p.last.id)} />
     </>
   );
 }
