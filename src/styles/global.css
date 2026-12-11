@@ -1,0 +1,157 @@
+/* 원본 세 페이지(reference/*.html)의 공통 스타일을 그대로 옮기고, 앱 셸(하단 탭 바)을 더했다. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1a11);--ink:light-dark(#10201a,#e9f2ec);--mute:light-dark(#4d5f56,#9fb5a8);--line:light-dark(#dce5df,#24392c);--card:light-dark(#f5f8f6,#11251a);--green:#16693a;--deep:#0d4a28;--yel:#ffd84a;--red:#e8452c;--acc:light-dark(#16693a,#7fd39e);--bar2:light-dark(#b9c8bf,#3a5646);--tabh:64px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0}
+button{-webkit-tap-highlight-color:transparent}
+
+/* ---------- 머리띠 ---------- */
+.band{padding-block:clamp(24px,3.5vw,48px);padding-inline:max(4vw,16px)}
+.top{background:var(--deep);color:#f2f7f3;padding-top:max(clamp(24px,3.5vw,48px),env(safe-area-inset-top,0px))}
+.top .in{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end}
+.top h1{font-size:clamp(32px,5vw,52px)}
+.top p{margin:10px 0 0;max-width:62ch;color:#cfe3d6}
+.stats{display:flex;gap:28px;flex-wrap:wrap;justify-content:flex-end}
+.stats div{font-size:14px;color:#cfe3d6}.stats b{display:block;font:400 40px/1 "Black Han Sans",sans-serif;color:var(--yel);white-space:nowrap}
+
+/* ---------- 전술판 + 목록 ---------- */
+.wrap{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;padding-inline:max(4vw,16px);padding-top:24px}
+.wrap.eight{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.board{position:sticky;top:12px;align-self:start;background:var(--green);border-radius:14px;padding:14px;color:#fff;scroll-margin-top:12px}
+.fig{position:relative;aspect-ratio:1110/740;width:100%}
+.fig.eight{aspect-ratio:740/540}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{padding:14px 6px 4px}
+.cap h3{font-size:26px;color:#fff}
+.cap .en{font-size:14px;color:#cfe8d6;margin-top:2px}
+.cap p{margin:8px 0 0;font-size:16px;color:#f0f7f2}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:#d7eadd;padding:4px 6px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:10px 6px 4px}
+.chips button{font:500 14px "Noto Sans KR",sans-serif;min-height:44px;padding:6px 14px;border-radius:22px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;cursor:pointer}
+.chips button:hover,.chips button[aria-pressed=true]{background:#fff;color:var(--deep)}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.tools input{width:100%;font:16px "Noto Sans KR",sans-serif;padding:11px 14px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.tools input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.nav{display:flex;gap:6px;overflow-x:auto;padding-top:8px;scrollbar-width:thin}
+.nav a{flex:none;font-size:14px;color:var(--mute);text-decoration:none;padding:10px 12px;border-radius:8px;border:1px solid var(--line);white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{color:var(--ink);border-color:var(--acc)}
+section.cat{padding:28px 0 8px}
+section.cat h2{font-size:clamp(22px,2.4vw,28px);margin-bottom:6px}
+section.cat .lead{color:var(--mute);margin:0 0 14px;font-size:15px}
+h2 .cnt{font:500 14px "Noto Sans KR",sans-serif;color:var(--mute);margin-left:8px;white-space:nowrap}
+.cards{display:grid;gap:10px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-align:left;font:inherit;color:inherit;width:100%;cursor:pointer;scroll-margin-top:140px}
+.card.dg:hover{border-color:var(--acc)}
+.card.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.card:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.card.done{border-left:4px solid var(--green)}
+.card.done::after{content:"학습함";position:absolute;right:12px;bottom:10px;font-size:12px;font-weight:700;color:var(--acc)}
+.card .h{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.card b{font-size:17px}
+.card .no{font:400 15px "Black Han Sans",sans-serif;color:var(--acc)}
+.card .en{font-size:14px;color:var(--mute)}
+.card p{margin:6px 0 0;font-size:15.5px}
+.card ul{margin:8px 0 0;padding-left:18px;font-size:15px}
+.card li{margin:3px 0}
+.tag{font-size:12.5px;padding:1px 8px;border-radius:10px;margin-left:auto;white-space:nowrap}
+.tag.d{background:var(--green);color:#fff}
+.tag.n,.tag.opt{border:1px dashed var(--mute);color:var(--mute)}
+.tag.new,.tag.k{background:var(--yel);color:#10201a}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:6px;counter-reset:s;margin:4px 0 14px}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.35}
+.flow div::before{counter-increment:s;content:counter(s);display:block;font:400 20px "Black Han Sans",sans-serif;color:var(--acc)}
+.empty{color:var(--mute);padding:20px 0}
+
+/* 경기 규칙: 반칙 강도 */
+.scale{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.scale div{border-radius:12px;padding:14px;border:1px solid var(--line);background:var(--card)}
+.scale b{display:block;font-size:17px}
+.scale span{font-size:14px;color:var(--mute)}
+.scale .r{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:700;font-size:15px}
+.scale i{width:16px;height:22px;border-radius:3px;display:inline-block;flex:none}
+
+/* 표 */
+.tw{overflow-x:auto;margin-bottom:12px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--mute);font-weight:500}
+td:first-child{font-weight:700;white-space:nowrap}
+td.diff{color:var(--acc);font-weight:700}
+
+/* 8인제: 막대 비교 */
+.bars{display:grid;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.bar .t{display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:700}
+.bar .t span{color:var(--mute);font-weight:400;white-space:nowrap}
+.track{height:12px;border-radius:6px;margin-top:5px;background:transparent}
+.track i{display:block;height:100%;border-radius:6px}
+.k8{background:var(--green)}.k11{background:var(--bar2);margin-top:3px}
+.blegend{font-size:13px;color:var(--mute);display:flex;gap:16px}
+.blegend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* ---------- 퀴즈 ---------- */
+.quiz{background:var(--deep);color:#f2f7f3;margin-top:40px;scroll-margin-top:0}
+.quiz .in{max-width:900px;margin:0 auto}
+.quiz h2{font-size:clamp(26px,3vw,36px)}
+.quiz .mode{display:inline-block;margin-top:8px;font-size:14px;color:var(--yel)}
+.qdef{font-size:18px;margin:16px 0 14px;min-height:3.2em}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts button,.qbar button{font:500 16px "Noto Sans KR",sans-serif;min-height:52px;padding:10px 14px;border-radius:10px;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;text-align:left}
+.opts button:hover{border-color:#fff}
+.opts button.ok{background:#2f9a5a;border-color:#2f9a5a}
+.opts button.no{background:#a83322;border-color:#a83322}
+.opts button small{opacity:.7;font-size:14px}
+.why{margin-top:12px;color:#d9eadf;min-height:1.6em}
+.qbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.qbar button{min-height:44px;text-align:center;background:var(--yel);color:#10201a;border-color:var(--yel)}
+.qbar button.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.qbar span{color:#cfe3d6}
+
+footer.band{max-width:1320px;margin:0 auto;font-size:14px;color:var(--mute)}
+footer a{color:var(--acc)}
+
+/* ---------- 전술판 SVG 글자 ---------- */
+svg .lab{font:700 26px "Noto Sans KR",sans-serif;fill:#fff;paint-order:stroke;stroke:#0d4a28;stroke-width:6px}
+svg .pt{font:700 18px "Noto Sans KR",sans-serif;text-anchor:middle;fill:#10201a}
+svg.eight .lab{font-size:17px;stroke-width:5px}
+@media(prefers-reduced-motion:no-preference){svg .run{animation:dash 1.2s linear infinite}}
+@keyframes dash{to{stroke-dashoffset:-40}}
+
+/* ---------- 나의 학습 현황 ---------- */
+.prog{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px}
+.prog .row1{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;justify-content:space-between}
+.prog h3{font-size:22px}
+.prog .pct{font:400 34px/1 "Black Han Sans",sans-serif;color:var(--acc)}
+.pbar{height:12px;border-radius:6px;background:var(--line);margin:10px 0 12px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--green);border-radius:6px;transition:width .4s}
+.pstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:8px}
+.pstats div{font-size:13.5px;color:var(--mute)}.pstats b{display:block;font-size:20px;color:var(--ink);white-space:nowrap}
+.pbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn,.pbtns button{font:500 15px "Noto Sans KR",sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.main,.pbtns button.main{background:var(--green);border-color:var(--green);color:#fff}
+.btn:focus-visible,.pbtns button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.psync{font-size:13px;color:var(--mute);margin-top:10px}
+.wrong{margin-top:12px}
+.wrong li{margin:0 0 10px;font-size:15px}.wrong li small{display:block;color:var(--mute)}
+.wrong ol{padding-left:20px;margin:6px 0 0}
+
+/* ---------- 알림(이어보기) ---------- */
+.toast{position:fixed;left:50%;bottom:calc(var(--tabh) + env(safe-area-inset-bottom,0px) + 12px);transform:translateX(-50%);z-index:50;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;background:var(--deep);color:#fff;border-radius:14px;padding:10px 12px 10px 16px;box-shadow:0 6px 24px rgba(0,0,0,.25);width:min(560px,calc(100% - 24px));font-size:15px}
+.toast span{flex:1 1 12em}
+.toast button{font:500 15px "Noto Sans KR",sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:0;cursor:pointer}
+.toast .go{background:var(--yel);color:#10201a}.toast .x{background:transparent;color:#cfe3d6}
+
+/* ---------- 하단 탭 바 ---------- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabbar a{height:var(--tabh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--mute);text-decoration:none;font-weight:500}
+.tabbar a svg{width:24px;height:24px}
+.tabbar a.active{color:var(--acc);font-weight:700}
+
+/* ---------- 앱 일반 ---------- */
+.page{max-width:1320px;margin:0 auto;padding:24px max(4vw,16px) 40px}
+.muted{color:var(--mute)}
+
+@media(max-width:960px){.wrap,.wrap.eight{grid-template-columns:minmax(0,1fr)}.board{position:relative;top:0}.top .in{grid-template-columns:minmax(0,1fr)}.stats{justify-content:flex-start}}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}svg .lab{font-size:34px}svg.eight .lab{font-size:23px}.cap h3{font-size:22px}.scale{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;white-space:normal;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:400;text-align:left}}

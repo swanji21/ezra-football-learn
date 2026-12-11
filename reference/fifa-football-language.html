@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIFA 축구 언어 사전</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a coach's study notebook, calm and exact
+   IDEA the chalk tactics board in a dressing room, each term drawn on it
+   PICTURE a live pitch: tap any term and its movement, zone or line is drawn on the board
+   COLOUR pitch green ground for the board band, white paper / night green page, chalk white, yellow (us) and red (opponent)
+   TYPE Black Han Sans for titles + Noto Sans KR for text
+   LAYOUT laptop: sticky board left, term cards right; phone: title, board, chips, then cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1a11);--ink:light-dark(#10201a,#e9f2ec);--mute:light-dark(#4d5f56,#9fb5a8);--line:light-dark(#dce5df,#24392c);--card:light-dark(#f5f8f6,#11251a);--green:#16693a;--deep:#0d4a28;--yel:#ffd84a;--red:#e8452c;--acc:light-dark(#16693a,#7fd39e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-inline:max(4vw,16px)}
+.top{background:var(--deep);color:#f2f7f3}
+.top .in{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end}
+.top h1{font-size:clamp(32px,5vw,52px)}
+.top p{margin:10px 0 0;max-width:62ch;color:#cfe3d6}
+.stats{display:flex;gap:28px;flex-wrap:wrap;justify-content:flex-end}
+.stats div{font-size:14px;color:#cfe3d6}.stats b{display:block;font:400 40px/1 "Black Han Sans",sans-serif;color:var(--yel)}
+.wrap{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;padding-inline:max(4vw,16px);padding-top:24px}
+.board{position:sticky;top:12px;align-self:start;background:var(--green);border-radius:14px;padding:14px;color:#fff}
+.fig{position:relative;aspect-ratio:1110/740;width:100%}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{padding:14px 6px 4px}
+.cap h3{font-size:26px;color:#fff}
+.cap .en{font-size:14px;color:#cfe8d6;margin-top:2px}
+.cap p{margin:8px 0 0;font-size:16px;color:#f0f7f2}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:#d7eadd;padding:4px 6px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:10px 6px 4px}
+.chips button{font:500 14px "Noto Sans KR",sans-serif;min-height:40px;padding:6px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;cursor:pointer}
+.chips button:hover,.chips button[aria-pressed=true]{background:#fff;color:var(--deep)}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.tools input{width:100%;font:16px "Noto Sans KR",sans-serif;padding:11px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.tools input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.nav{display:flex;gap:6px;overflow-x:auto;padding-top:8px;scrollbar-width:thin}
+.nav a{flex:none;font-size:14px;color:var(--mute);text-decoration:none;padding:6px 10px;border-radius:8px;border:1px solid var(--line);white-space:nowrap}
+.nav a:hover{color:var(--ink);border-color:var(--acc)}
+section.cat{padding:28px 0 8px}
+section.cat h2{font-size:clamp(22px,2.4vw,28px);margin-bottom:6px}
+section.cat .lead{color:var(--mute);margin:0 0 14px;font-size:15px}
+.cards{display:grid;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-align:left;font:inherit;color:inherit;width:100%}
+.card.dg{cursor:pointer}
+.card.dg:hover{border-color:var(--acc)}
+.card.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.card:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.card .h{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.card b{font-size:17px}
+.card .en{font-size:14px;color:var(--mute)}
+.card p{margin:6px 0 0;font-size:15.5px}
+.tag{font-size:12.5px;padding:1px 8px;border-radius:10px;margin-left:auto;white-space:nowrap}
+.tag.d{background:var(--green);color:#fff}
+.tag.n{border:1px dashed var(--mute);color:var(--mute)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:6px;counter-reset:s;margin:4px 0 14px}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.35}
+.flow div::before{counter-increment:s;content:counter(s);display:block;font:400 20px "Black Han Sans",sans-serif;color:var(--acc)}
+.empty{color:var(--mute);padding:20px 0;display:none}
+.quiz{background:var(--deep);color:#f2f7f3;margin-top:40px}
+.quiz .in{max-width:900px;margin:0 auto}
+.quiz h2{font-size:clamp(26px,3vw,36px)}
+.qdef{font-size:18px;margin:16px 0;min-height:3.2em}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts button,.qbar button{font:500 16px "Noto Sans KR",sans-serif;min-height:52px;padding:10px 14px;border-radius:10px;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;text-align:left}
+.opts button:hover{border-color:#fff}
+.opts button.ok{background:#2f9a5a;border-color:#2f9a5a}
+.opts button.no{background:#a83322;border-color:#a83322}
+.qbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.qbar button{min-height:44px;text-align:center;background:var(--yel);color:#10201a;border-color:var(--yel)}
+.qbar span{color:#cfe3d6}
+footer{max-width:1320px;margin:0 auto;font-size:14px;color:var(--mute)}
+footer a{color:var(--acc)}
+svg .lab{font:700 26px "Noto Sans KR",sans-serif;fill:#fff;paint-order:stroke;stroke:#0d4a28;stroke-width:6px}
+svg .pt{font:700 18px "Noto Sans KR",sans-serif;text-anchor:middle;fill:#10201a}
+@media(max-width:960px){.wrap{grid-template-columns:minmax(0,1fr)}.board{position:relative;top:0}.top .in{grid-template-columns:minmax(0,1fr)}.stats{justify-content:flex-start}}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}svg .lab{font-size:34px}.cap h3{font-size:22px}}
+@media(prefers-reduced-motion:no-preference){.run{animation:dash 1.2s linear infinite}}
+@keyframes dash{to{stroke-dashoffset:-40}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="in">
+<div><h1>FIFA 축구 언어 사전</h1>
+<p>FIFA가 경기 분석의 공통 기준으로 만든 ‘FIFA Football Language’와 월드컵 EFI(Enhanced Football Intelligence) 지표의 공식 정의를 한국어로 옮겨 정리했습니다. 용어 카드를 누르면 전술판에 그림이 그려집니다.</p></div>
+<div class="stats"><div><b id="nTerms">0</b>용어</div><div><b id="nDg">0</b>그림 설명</div><div><b id="nCats">0</b>분류</div></div>
+</div></header>
+
+<div class="wrap">
+<aside class="board" id="board" aria-label="전술판">
+<div class="fig"><svg id="pitch" viewBox="-30 -30 1110 740" preserveAspectRatio="xMidYMid meet" role="img" aria-label="선택한 용어를 그린 축구장"></svg></div>
+<div class="legend"><span><i style="background:var(--yel)"></i>우리 팀(→ 공격 방향)</span><span><i style="background:var(--red)"></i>상대 팀</span><span><i style="background:#fff"></i>볼·패스</span></div>
+<div class="cap"><h3 id="cT"></h3><div class="en" id="cE"></div><p id="cD"></p></div>
+<div class="chips" id="chips"></div>
+</aside>
+
+<main>
+<div class="tools">
+<input id="q" type="search" placeholder="용어 검색 (예: 라인 브레이크, in behind, 압박)" aria-label="용어 검색">
+<nav class="nav" id="nav"></nav>
+</div>
+<div id="list"></div>
+<p class="empty" id="empty">검색과 일치하는 용어가 없습니다.</p>
+</main>
+</div>
+
+<section class="band quiz" id="quiz"><div class="in">
+<h2>정의를 보고 용어를 맞혀 보세요</h2>
+<div class="qdef" id="qd"></div>
+<div class="opts" id="qo"></div>
+<div class="qbar"><button id="qn">다음 문제</button><span id="qs">0 / 0</span></div>
+</div></section>
+
+<footer class="band">
+<p>정의는 FIFA 원문을 한국어로 옮긴 것이며, 점선 태그 ‘명칭만 공개’는 FIFA 자료에 이름만 있고 정의가 공개되지 않은 항목입니다. 그림은 개념 이해를 위한 예시 배치(상대 4-4-2)입니다.</p>
+<p>출처: <a href="https://www.fifatrainingcentre.com/en/resources-tools/football-language/index.php">FIFA Training Centre – Football Language</a> · <a href="https://www.fifatrainingcentre.com/media/native/world-cup-2022/Enhanced%20Football%20Intelligence%20EN.pdf">EFI 설명 문서(2022)</a> · <a href="https://fifatrainingcentre.com/media/native/tournaments/womens-world-cup/2023/FIFA%20Enhanced%20Football%20Intelligence%20(EFI)%20Explainations_EN%20v1.1.pdf">EFI 설명 문서 v1.1(2023)</a> · <a href="https://www.fifatrainingcentre.com/en/game/performance-analysis/football-language-analysis/the-fifa-football-language.php">The FIFA Football Language</a></p>
+</footer>
+
+<script>
+{
+const CATS=[
+["frame","경기는 네 가지 상태로 나뉜다","FIFA 축구 언어의 출발점은 ‘지금 볼이 누구 것인가’입니다. 모든 행동은 이 네 영역 중 하나에 기록됩니다."],
+["space","모든 위치는 상대 유닛을 기준으로 잰다","‘어디서 받았나’를 경기장 좌표가 아니라 상대 팀 형태와의 관계로 표현하는 것이 핵심입니다."],
+["offer","볼을 받으려는 의사 표현이 오퍼링이다","선수가 볼을 실제로 갖는 시간은 90분 중 2분 남짓. 그래서 FIFA는 볼 없는 순간의 행동을 따로 기록합니다."],
+["move","받기 위한 움직임은 10가지로 분류된다","상대 팀 형태를 기준으로 어디에서 어디로 움직였는지를 기록합니다."],
+["recv","볼을 받은 위치와 압박을 함께 기록한다","받은 위치는 상대 유닛 사이 어느 칸인지로, 압박은 세 단계로 구분합니다."],
+["dist","배급은 다섯 가지 행동으로 나뉜다","볼을 받은 뒤의 다음 행동이 배급(distribution)입니다."],
+["pen","상대 라인을 깨는 행동이 침투 행동이다","패스·크로스·볼 전진으로 상대 유닛을 통과하면 라인 브레이크로 기록됩니다."],
+["def","수비는 압박과 수비 이벤트로 기록된다","볼을 뺏지 못했더라도 압박을 시도했다면 기록 대상입니다."],
+["contest","누구의 볼도 아닌 순간이 경합 상태다","볼이 살아 있지만 어느 팀도 통제하지 못한 시간입니다."],
+["gk","골키퍼 배급은 의도에 따라 일곱 가지다","골키퍼가 공격을 시작할 때 어떤 의도로 볼을 보냈는지를 분류합니다."],
+["phase","경기 국면은 보유 7 · 비보유 9 · 세트플레이 4로 나뉜다","선수 위치와 속도 데이터로 자동 판정하며, 볼 인플레이 시간 대비 비율로 표시합니다."],
+["efi","EFI 지표는 이 언어를 숫자로 바꾼다","2022 카타르 월드컵에서 처음 도입된 11개 지표와 이후 추가된 지표입니다."],
+["data","비교를 위해 시간 단위로 정규화한다","FIFA 리포트에 나오는 통계 표기 방식의 정의입니다."]];
+
+const T=[
+["frame","in-poss","인 포제션","In possession","선수가 볼을 통제된 상태로 소유한 상황입니다. 동료의 패스를 받거나, 루즈볼을 잡거나, 상대 패스를 가로채거나, 세트플레이 등 재개를 직접 할 때 시작됩니다.",""],
+["frame","out-poss","아웃 오브 포제션","Out of possession","상대 선수가 볼을 통제 소유한 상황입니다. 수비 팀은 압박과 팀 형태로 상대 플레이를 유도하고, 리커버리 런·전진 패스 차단·직접 경합·프레싱으로 볼 탈환을 노립니다.",""],
+["frame","in-contest","인 컨테스트","In contest","볼이 인플레이 중이지만 어느 팀도 통제 소유하지 못한 상태입니다. 경합 직후 흘러나온 볼, 클리어링, 골키퍼 선방 후 리바운드, 블록·굴절, 미스패스 후에 자주 생깁니다.",""],
+["frame","gk-area","골키핑","Goalkeeping","골키퍼만의 별도 영역입니다. 수비 조직·위치 선정·선방으로 실점을 막고, 빌드업에서 추가 패스 옵션이 되며, 무압박·간접·직접 압박 상황 모두에서 양발로 배급해야 합니다.",""],
+["frame","seq","인 포제션 9단계 기록 순서","In-possession sequence","선수 한 명의 볼 관여를 ① 오퍼링 ② 움직임 유형 ③ 볼의 출처 ④ 상대 형태 대비 받은 위치 ⑤ 받을 때 압박 ⑥ 볼로 한 행동 ⑦ 배급 시 압박 ⑧ 상대 형태 관통 여부 ⑨ 공격 결과의 순서로 기록합니다.",""],
+["frame","efi-def","EFI","Enhanced Football Intelligence","전문가의 기술적 관찰과 축구 데이터 분석을 결합해 경기를 더 깊이 이해하려는 FIFA의 분석 체계입니다. 아르센 벵거가 이끄는 FIFA 하이 퍼포먼스 팀이 개발했습니다.",""],
+["space","unit","유닛 · 유닛 라인","Unit / Unit line","수비수·미드필더·공격수처럼 비슷한 역할을 하는 상대 선수 묶음입니다. 상대 진영에 가까운 쪽부터 유닛 1, 2, 3으로 셉니다. 유닛 라인은 최소 2명 이상이어야 성립합니다.","units"],
+["space","shape","팀 형태 (안 · 밖)","Team shape – inside / outside","각 유닛에서 가장 바깥쪽 선수들을 이어 만든 윤곽입니다. 선수의 위치나 오퍼가 이 윤곽 안쪽인지 바깥쪽인지를 구분합니다.","shape"],
+["space","thirds","경기장 3분할","Own / Middle / Final third","경기장을 길이 방향으로 자기 진영 서드, 미들 서드, 파이널 서드로 나눕니다. 수비 라인 높이 등 여러 지표가 볼이 어느 서드에 있는지에 따라 따로 측정됩니다.","thirds"],
+["space","channels","5개 채널","Channels","파이널 서드 진입을 기록할 때 쓰는 세로 구역으로, 왼쪽·왼쪽 하프·중앙·오른쪽 하프·오른쪽 채널의 다섯 개입니다.","channels"],
+["offer","offering","오퍼링 투 리시브","Offering to receive","볼을 받기 위해 볼이 오기 전에 하는 분명하고 의도적인 행동으로, 현재 공격 국면이나 루즈볼 상황에 영향을 줍니다. 손짓, 몸 방향 바꾸기, 뚜렷한 움직임이 해당하며, 실제로 받지 못해도 기록합니다.","offer-12"],
+["offer","off-ex","오퍼링의 예","Examples","센터포워드가 미드필드로 내려와 패스 길을 만들기, 중앙 미드필더가 센터백 사이로 내려와 수적 우위 만들기, 차단하려는 상대를 피해 몸 방향 조정하기, 침투할 공간으로 패스를 요구하기, 상대를 끌어내는 미끼 움직임이 모두 포함됩니다.",""],
+["offer","off-front","오퍼 – 인 프런트","Offered in front","상대 팀 형태의 앞(첫 유닛 앞)에서 볼을 받으려고 적극적으로 신호·몸 방향·움직임을 보인 경우입니다.","offer-front"],
+["offer","off-12","오퍼 – 유닛 1·2 사이","Offered unit 1_2","상대 유닛 1과 2 사이 공간에서 받으려고 적극적으로 오퍼한 경우입니다.","offer-12"],
+["offer","off-23","오퍼 – 유닛 2·3 사이","Offered unit 2_3","상대 유닛 2와 3 사이 공간에서 받으려고 적극적으로 오퍼한 경우입니다. 흔히 ‘라인 사이’라고 부르는 곳입니다.","offer-23"],
+["offer","off-34","오퍼 – 유닛 3·4 사이","Offered unit 3_4","상대가 유닛 넷으로 서 있을 때(예: 4-2-2-2), 유닛 3과 4 사이에서 받으려고 오퍼한 경우입니다.",""],
+["offer","off-behind","오퍼 – 인 비하인드","Offered in behind","상대 최종 수비 유닛 뒤에서 받으려고 적극적으로 오퍼한 경우입니다.","offer-behind"],
+["move","mv-type","FIFA 움직임 유형","FIFA movement type","상대 팀 형태를 기준으로 선수가 받기 위해 어떤 움직임을 했는지 기록하는 항목입니다.",""],
+["move","mv-front","인 프런트","In front","첫 유닛(가장 높은 상대 공격수 라인)보다 뒤에서 출발해, 그 앞쪽으로 내려와 받는 움직임입니다. 미드필더가 수비수에게 받으러 내려오는 장면이 대표적입니다.","mv-front"],
+["move","mv-between","인 비트윈","In between","상대 팀 형태 안쪽에서, 두 유닛 사이 또는 유닛 안으로 들어가 받는 움직임입니다.","mv-between"],
+["move","mv-in2out","인 투 아웃","In to out","상대 팀 형태 안쪽에서 바깥쪽으로 빠져나가 받는 움직임입니다.","mv-in2out"],
+["move","mv-out2in","아웃 투 인","Out to in","상대 팀 형태 바깥에서 안쪽으로 파고들어 받는 움직임입니다.","mv-out2in"],
+["move","mv-behind","인 비하인드","In behind","상대 최종 유닛 뒤로 들어가 받는 움직임입니다. 아래 다섯 가지 세부 유형이 있습니다.","mv-behind"],
+["move","mv-fromfinal","최종 유닛에서 출발","From final unit","상대 최종 유닛과 같은 선상에서 출발해 그 뒤로 들어가 받는 움직임입니다.","mv-fromfinal"],
+["move","mv-frontfinal","최종 유닛 앞에서 출발","In front of final unit","상대 최종 유닛 앞쪽에서 출발해 그 뒤로 들어가 받는 움직임입니다.","mv-frontfinal"],
+["move","mv-push","라인 밀어내기","Pushing the line","최종 유닛 뒤로 들어가는 움직임에 상대 수비가 따라붙으면서 수비 라인이 내려가고, 그 결과 앞쪽에 공간이 생기는 경우입니다.","mv-push"],
+["move","mv-comego","컴 앤 고","Come and go","최종 유닛에서 자기 골문 쪽으로 멀어졌다가 몸을 돌려 반대로 뒤 공간에 침투해 받는 움직임입니다. 두 동작이 끊김 없이 이어져야 합니다.","mv-comego"],
+["move","mv-off2on","오프사이드에서 온사이드로","Offside to onside","오프사이드 위치에서 출발해 최종 유닛 앞으로 돌아와 온사이드가 되며 받는 움직임입니다.","mv-off2on"],
+["recv","rc-front","받은 위치 – 인 프런트","Received in front","상대 첫 유닛 라인 앞에서 볼을 받은 경우입니다.","recv-front"],
+["recv","rc-12","받은 위치 – 유닛 1·2 사이","Received between units 1 and 2","상대 유닛 1과 2 사이에서 볼을 받은 경우입니다.","recv-12"],
+["recv","rc-23","받은 위치 – 유닛 2·3 사이","Received between units 2 and 3","상대 유닛 2와 3 사이에서 볼을 받은 경우입니다.","recv-23"],
+["recv","rc-34","받은 위치 – 유닛 3·4 사이","Received between units 3 and 4","상대 유닛 3과 4 사이에서 볼을 받은 경우입니다(상대가 유닛 넷일 때).",""],
+["recv","rc-behind","받은 위치 – 인 비하인드","Received in behind","상대 최종 유닛 뒤에서 볼을 받은 경우입니다.","recv-behind"],
+["recv","rc-inout","받은 위치 – 안 · 밖","Inside / Outside","상대 팀 형태 안쪽에서 받았는지 바깥에서 받았는지를 구분합니다. (FIFA 사이트에 ‘준비 중’으로 표시)","shape"],
+["recv","pr-none","무압박","No pressure","주변에 압박이 없어 볼을 어느 방향으로든 자유롭게 보낼 수 있는 상태입니다.","pr-none"],
+["recv","pr-ind","간접 압박","Indirect pressure","상대가 공간을 좁히고 볼 가진 선수의 이동·배급 방향을 통제하지만, 직접 볼을 빼앗으려 하지는 않는 상태입니다. 프레스 중에 자주 나타납니다.","pr-ind"],
+["recv","pr-dir","직접 압박","Direct pressure","상대가 공격적으로 거리를 좁혀 볼을 직접 경합할 수 있는 상태입니다.","pr-dir"],
+["dist","distribution","배급","Distribution","볼을 받은 뒤의 다음 행동입니다. 패스, 크로스, 볼 전진(드리블 돌파), 슈팅, 동료가 가져가도록 볼을 밟아 멈춰 두기 중 하나입니다.",""],
+["dist","ps-push","푸시 패스","Push","발 안쪽이나 바깥쪽으로, 머리 높이 아래로 정확히 보내는 패스입니다.",""],
+["dist","ps-lofted","로프트 패스","Lofted","머리 높이 위로 띄워 보내는 패스입니다.","over"],
+["dist","ps-driven","드리븐 패스","Driven","속도와 힘을 실어 강하게 보내는 패스입니다.",""],
+["dist","ps-switch","전환 패스","Switch of play","경기장 반대편 동료에게 보내는 패스로, 볼이 세로 구역을 최소 두 개 이상 지나야 합니다.","switch"],
+["dist","cross","크로스","Cross","득점 기회를 만들 의도로 하는 배급 행동입니다.","crosses"],
+["dist","cr-in","인스윙 크로스","Inswinging","어느 크로스 지역에서든 골문 쪽으로 휘어 들어가는 크로스입니다.","crosses"],
+["dist","cr-out","아웃스윙 크로스","Outswinging","어느 크로스 지역에서든 골문에서 멀어지는 쪽으로 휘는 크로스입니다.","crosses"],
+["dist","cr-driven","드리븐 크로스","Driven","땅볼이나 공중으로 빠르고 강하게, 보통 직선으로 보내는 크로스입니다.",""],
+["dist","cr-lofted","로프트 크로스","Lofted","높은 포물선으로 페널티 박스 안, 주로 먼 포스트를 노리는 크로스입니다.","crosses"],
+["dist","cr-cut","컷백","Cut-back","엔드라인 가까이에서 뒤쪽 대각선으로 내주어 박스 안 동료에게 연결하는 크로스입니다.","cutback"],
+["dist","cr-push","푸시 크로스","Push cross","발 안쪽이나 바깥쪽으로 적당한 속도와 정확한 의도를 담아 보내는 크로스입니다.",""],
+["dist","prog","볼 전진","Ball progression","볼을 몰고 한 명 이상의 상대를 지나 빈 공간으로 또는 상대 바로 너머로 나아가, 의도적으로 상대 형태를 깨는 배급 행동입니다.","prog"],
+["pen","penetrative","침투 행동","Penetrative action","패스·크로스·볼 전진으로 상대 라인을 통과·우회·넘어 깨는 행동입니다. 몇 개, 어느 유닛을 깼는지와 받은 위치가 형태 안인지 밖인지로 분류합니다.","lb-through"],
+["pen","linebreak","라인 브레이크","Line break","공격 팀이 상대 유닛에서 가장 깊이 선 선수보다 더 뒤로 볼을 보냈을 때입니다. 수비 라인을 깨는 것이 가장 가치가 큽니다. 시도·성공, 깬 유닛 수, 가장 깊이 깬 유닛을 함께 기록합니다.","lb-through"],
+["pen","lb-through","통과 – 스루","Through","상대 유닛 사이를 뚫고 지나가는 라인 브레이크입니다.","lb-through"],
+["pen","lb-around","우회 – 어라운드","Around","상대 유닛 바깥으로 돌아서 지나가는 라인 브레이크입니다.","lb-around"],
+["pen","lb-over","넘기기 – 오버","Over","상대 유닛 위로 띄워 넘기는 라인 브레이크입니다.","over"],
+["pen","lb-ex","예: 센터백의 드리블 전진","Example","상대가 4-4-2 미드 블록일 때 센터백이 볼을 몰고 올라가 상대 투톱을 지나치면, 유닛 하나를 깬 침투 행동이 됩니다.","prog"],
+["def","dpress","수비 압박","Defensive pressure","볼을 가진 선수나 받을 수 있는 선수에게 다가가는 수비 행동입니다. 볼을 뺏지 못해도, 압박 시도나 상대 배급·이동 방향을 정하려는 노력이면 기록합니다.","pr-ind"],
+["def","pressing","프레싱","Pressing","볼을 가진 상대에게 다가가 공간을 좁혀, 플레이할 시간과 공간을 줄이는 행동입니다.","pr-dir"],
+["def","pd-dir","프레싱 – 직접 압박","Direct pressure","수비수가 볼 가진 상대와의 거리를 직접적이고 공격적으로 좁혀 볼을 경합할 수 있게 된 압박입니다.","pr-dir"],
+["def","pd-ind","프레싱 – 간접 압박","Indirect pressure","공간을 좁히고 상대의 진행 방향을 통제하지만 직접 볼을 빼앗으려 하지는 않는 압박입니다.","pr-ind"],
+["def","pushon","푸싱 온","Pushing on","볼을 갖지 않은 상대 선수와의 거리를 좁히는 수비 행동입니다.","pushon"],
+["def","devent","수비 이벤트","Defensive event","볼 가진 상대에게 도전하거나 배급을 방해하는 행동입니다. 슈팅 블록, 패스·크로스 차단, 클리어링, 태클 등이 해당합니다.",""],
+["contest","duel","경합","Possession contest","두 선수가 땅이나 공중에서 볼을 직접 다투는 행동입니다. 공중 경합, 몸싸움 경합 등이 있습니다.",""],
+["contest","aerial","공중 경합 – 승 · 패","Aerial duel – won / lost","공중 경합에서 먼저 볼에 닿으면 승리, 먼저 닿지 못하면 패배로 기록합니다.",""],
+["contest","physical","몸싸움 경합","Physical duel","양 팀 두 명 이상이 모두 땅에 발을 디딘 채 볼을 얻거나 지키려고 몸으로 다투는 상황입니다. 누가 볼을 받기 전에 시작되어야 합니다.",""],
+["contest","loose","루즈볼","Loose ball","경합 뒤 어느 쪽도 통제하지 못하고 흘러나온 볼입니다. 이 동안 볼은 인 컨테스트 상태에 있습니다.",""],
+["gk","gk-style","골키퍼 배급 스타일","Distribution style","공격을 시작할 때 골키퍼가 동료에게 볼을 보내는 방식입니다.",""],
+["gk","gk-around","어라운드","Around","동료들 사이로 볼을 돌려 상대를 끌어낸 뒤, 상대 수비 형태 바깥으로 우회하는 배급입니다.","lb-around"],
+["gk","gk-through","스루","Through","상대 선수 사이로 침투 패스를 넣어 수비 유닛 하나를 지우고 전진하는 배급입니다.","lb-through"],
+["gk","gk-into","인투","Into","받는 선수가 다음 동작을 위해 볼을 컨트롤할 수 있도록, 높이 압박하는 상대 블록을 넘어설 만큼 빠른 공중 패스입니다.",""],
+["gk","gk-onto","온투","Onto","압박이나 경합 상황에서 동료가 원터치로 처리하기 가장 좋게 보내는 공중 패스입니다.",""],
+["gk","gk-beyond","비욘드","Beyond","받는 선수가 상대 수비 라인 뒤에서 볼을 잡도록 보내는 공중 패스입니다.","over"],
+["gk","gk-clear","패스 클리어런스","Pass clearance","압박을 받아 서두르거나 부상자 때문에 볼을 밖으로 내보내야 해서 의도가 분명하지 않은 배급입니다.",""],
+["gk","gk-unint","의도하지 않은 실행","Unintended execution","기술 실행이 좋지 않아 의도를 판단할 수 없는 배급입니다.",""],
+["phase","ph-bu-u","빌드업 – 무압박","Build-up unopposed","뒤에서부터 짧고 주로 옆으로 이어지는 패스로 볼을 전진시키는 국면 중, 상대 압박이 거의 없는 경우입니다.","ph-build"],
+["phase","ph-bu-o","빌드업 – 압박 속","Build-up opposed","같은 빌드업이지만 상대가 볼 가진 선수를 적극적으로 압박하는 경우입니다.","ph-high"],
+["phase","ph-prog","전진","Progression","라인을 깨는 세로 패스나 드리블로 볼을 파이널 서드 쪽으로 옮기는 국면입니다.","lb-through"],
+["phase","ph-final","파이널 서드","Final third","득점을 노리며 공격 서드에서 볼을 소유하는 국면입니다.","channels"],
+["phase","ph-counter","역습","Counter-attack","볼을 되찾은 뒤 속도와 직선적인 플레이로 상대 수비 뒤 공간을 노려 빠르게 공격하는 국면입니다.","ph-counter"],
+["phase","ph-long","롱볼","Long ball","FIFA가 국면 목록에 이름만 올린 항목입니다.","","n"],
+["phase","ph-atr","공격 전환","Attacking transition","FIFA가 국면 목록에 이름만 올린 항목입니다.","","n"],
+["phase","ph-hp","하이 프레스","High press","상대 진영 높은 곳에서 상대 수비수들을 닫아 빌드업을 방해하는 국면입니다.","ph-high"],
+["phase","ph-hb","하이 블록","High block","상대 진영(공격 하프)에서 조직적이고 촘촘한 형태를 유지하는 국면입니다.","ph-hblock"],
+["phase","ph-mb","미드 블록","Mid-block","미들 서드에서 조직적이고 촘촘한 형태를 유지하는 국면입니다.","ph-mid"],
+["phase","ph-mp","미드 프레스","Mid press","FIFA가 국면 목록에 이름만 올린 항목입니다.","","n"],
+["phase","ph-lb","로 블록","Low block","자기 수비 서드에서 촘촘한 형태로 골문과 페널티 박스를 지키는 국면입니다.","ph-low"],
+["phase","ph-lp","로 프레스","Low press","FIFA가 국면 목록에 이름만 올린 항목입니다.","","n"],
+["phase","ph-cp","카운터 프레스","Counter-press","볼을 잃은 직후, 주로 파이널 서드에서 즉시 강하게 압박해 되찾으려는 국면입니다. 경기장 어디서든 나올 수 있습니다.","ph-cp"],
+["phase","ph-rec","리커버리","Recovery","볼을 잃은 뒤 주로 상대 역습에 대비해 자기 골문 쪽으로 빠르게 돌아가는 국면입니다.","ph-rec"],
+["phase","ph-dtr","수비 전환","Defensive transition","FIFA가 국면 목록에 이름만 올린 항목입니다.","","n"],
+["phase","ph-set","세트플레이 4종","Corner · Free kick · Throw-in · Penalty","코너킥, 프리킥, 스로인, 페널티킥의 네 가지 세트플레이 국면입니다. 세부 정의는 공개되지 않았습니다.","","n"],
+["efi","possession","점유 통제","Possession control","볼 점유를 A팀, B팀, 인 컨테스트의 세 상태로 나눠 비율과 시간으로 보여 줍니다. 기존 점유율과 달리 ‘누구의 볼도 아닌 시간’을 따로 셉니다.",""],
+["efi","phases","경기 국면 비율","Phases of play","볼 인플레이 시간 중 각 국면에 머문 비율을 누적해 팀의 스타일과 전술을 보여 줍니다.",""],
+["efi","brt","볼 리커버리 타임","Ball recovery time","한 팀이 한 소유 구간의 마지막 볼 컨트롤 이후, 다음 소유 구간의 첫 볼 컨트롤까지 걸린 시간입니다. 사이에 상대 소유나 경합 상태가 있을 수 있습니다.","ph-cp"],
+["efi","lb-metric","라인 브레이크","Line breaks","시도·성공 횟수, 당시 상대 유닛 수, 가장 깊이 깬 유닛, 깬 유닛 총수, 방향(통과·우회·넘기기), 형태 안·밖 수신을 기록합니다.","lb-through"],
+["efi","rbl","미드필드·수비 라인 뒤 수신","Receptions behind midfield and defensive lines","상대 미드필드 라인이나 수비 라인 뒤에서 볼을 받은 횟수입니다. 형태 안·밖으로 나누며, 위험한 공격으로 이어지는 경우가 많습니다.","recv-behind"],
+["efi","dlh","수비 라인 높이","Defensive line height","가장 깊은 수비 라인에서 자기 골라인까지의 평균 거리입니다. 볼 보유·비보유, 볼이 있는 서드별로 따로 측정합니다.","dlh"],
+["efi","tlen","팀 길이","Team length","골키퍼를 뺀 필드 플레이어 중 가장 깊은 선수와 가장 높은 선수 사이의 평균 세로 거리입니다.","dlh"],
+["efi","tshape","팀 형태(기능적 역할)","Team shape","각 선수의 위치를 동료와의 관계로 따져 기능적 역할을 부여하고, 시간 평균으로 실제 대형을 보여 줍니다. 명단상의 4-3-3이 아니라 실제로 서 있던 모양입니다.","units"],
+["efi","fte","파이널 서드 진입","Final third entries","패스나 드리블로 파이널 서드 안에서 볼을 성공적으로 받은 횟수를 5개 채널별로 셉니다.","fte"],
+["efi","fto","강제 턴오버","Forced turnovers","수비의 압박 때문에 상대가 바로 다음 터치에서 볼을 잃은 경우입니다(패스 차단·미스, 태클 성공, 드리블 실패). 여러 수비수가 함께 기록될 수 있지만 팀 기준으로는 1회입니다.","fto"],
+["efi","potb","볼 압박 강도","Pressure on the ball","볼 가진 선수에 대한 압박을 ‘보통’ 또는 ‘강함’으로 평가합니다. 수비수와 볼의 거리, 접근 각도(앞쪽이 더 높음), 주변 수비수 수를 따지며 여러 명이면 합산합니다.","pr-dir"],
+["efi","xg","기대 득점","Expected goals (xG)","슈팅이 골이 될 확률(0~1)입니다. 거리·각도, 골문을 가린 선수 수, 슈터가 받는 압박, 신체 부위, 골키퍼 위치로 계산하며 개인 결정력과 골키퍼 능력은 빼고 봅니다. 페널티킥은 약 0.7입니다.","xg"],
+["efi","creation","슈팅 창출","Attempt creation","각 슈팅에서 소유 구간을 거슬러 올라가 슈팅을 만든 행동(세트플레이·크로스·패스·볼 전진)을 찾습니다.",""],
+["efi","involve","선수 관여도","Player involvement","볼 인플레이 중 선수의 수신과 배급(패스·크로스·볼 전진) 횟수를 팀 전체 관여 대비 비율로 보여 줍니다.",""],
+["data","p90","90분당","Per 90 minutes","연장전 등 경기 시간 차이를 없애기 위해 통계를 90분 기준으로 환산한 값입니다.",""],
+["data","p60","볼 인플레이 60분당","Per 60 minutes ball in play time","실제 볼이 살아 있던 시간 60분 기준으로 환산해, 경기마다 다른 인플레이 시간을 보정합니다.",""],
+["data","p30","보유·비보유 30분당","Per 30 minutes in/out of possession","볼 보유 또는 비보유 30분 기준으로 환산해, 보유 시와 비보유 시 스타일을 비교할 수 있게 합니다.",""],
+["data","pm","경기당","Per match","팀 통계를 치른 경기 수로 나눈 값입니다.",""],
+["data","cr","성공률","Completion rate","시도한 행동 중 성공한 비율입니다.",""],
+["data","ptime","시간 비율","Percent / proportion of time","보유·비보유·경합 등 특정 국면에 머문 시간의 비율로, 플레이 스타일을 보여 줍니다.",""],
+["data","stat","평균·중앙값·백분위·표준편차","Mean · Median · Percentile · SD","평균은 합을 개수로 나눈 값, 중앙값은 정렬했을 때 가운데 값, 백분위는 같은 데이터에서 그 값 이하인 비율, 표준편차는 평균 주변 흩어짐(크면 들쭉날쭉, 작으면 꾸준함)입니다.",""]];
+
+const $=id=>document.getElementById(id);
+const S=$('pitch');
+/* ---------- drawing helpers (viewBox 1050 x 680, attack to the right) ---------- */
+const U=o=>[560+o,680+o,820+o];
+const OPP=o=>[[560,270],[560,410],[680,150],[680,280],[680,400],[680,530],[820,140],[820,270],[820,410],[820,540]].map(([x,y])=>[x+o,y]);
+const P=(x,y,t,l='')=>`<circle cx="${x}" cy="${y}" r="17" fill="${t=='o'?'#e8452c':'#ffd84a'}" stroke="#0d4a28" stroke-width="3"/>${l?`<text class="pt" x="${x}" y="${y+6}">${l}</text>`:''}`;
+const B=(x,y)=>`<circle cx="${x}" cy="${y}" r="8" fill="#fff" stroke="#111" stroke-width="2"/>`;
+const ST={run:'stroke="#ffd84a" stroke-dasharray="14 10" class="run"',pass:'stroke="#fff"',press:'stroke="#ff8a75"',lob:'stroke="#fff" stroke-dasharray="4 10"'};
+const MK={run:'my',pass:'mw',press:'mr',lob:'mw'};
+const A=(x1,y1,x2,y2,k='pass')=>`<path d="M${x1} ${y1}L${x2} ${y2}" fill="none" stroke-width="5" ${ST[k]} marker-end="url(#${MK[k]})"/>`;
+const Q=(x1,y1,cx,cy,x2,y2,k='pass')=>`<path d="M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}" fill="none" stroke-width="5" ${ST[k]} marker-end="url(#${MK[k]})"/>`;
+const Z=(x1,y1,x2,y2,f='rgba(255,216,74,.28)')=>`<rect x="${x1}" y="${y1}" width="${x2-x1}" height="${y2-y1}" rx="8" fill="${f}" stroke="rgba(255,216,74,.8)" stroke-width="2" stroke-dasharray="8 6"/>`;
+const L=(x,y,t,a='middle')=>`<text class="lab" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const VL=(x,c='rgba(255,255,255,.55)')=>`<line x1="${x}" y1="40" x2="${x}" y2="640" stroke="${c}" stroke-width="3" stroke-dasharray="10 8"/>`;
+const opp=(o=0)=>OPP(o).map(p=>P(p[0],p[1],'o')).join('')+P(1015,340,'o');
+const poly=(o=0)=>`<polygon points="${[[560,270],[680,150],[820,140],[820,540],[680,530],[560,410]].map(([x,y])=>(x+o)+','+y).join(' ')}" fill="rgba(232,69,44,.16)" stroke="#ff9d8c" stroke-width="3" stroke-dasharray="10 7"/>`;
+const mk=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`;
+function field(){
+ let s=`<defs>${mk('mw','#fff')}${mk('my','#ffd84a')}${mk('mr','#ff8a75')}</defs>`;
+ for(let i=0;i<10;i++)s+=`<rect x="${i*105}" y="0" width="105" height="680" fill="${i%2?'#1a7a43':'#1d8549'}"/>`;
+ const w='fill="none" stroke="rgba(255,255,255,.8)" stroke-width="3"';
+ s+=`<rect x="0" y="0" width="1050" height="680" ${w}/><line x1="525" y1="0" x2="525" y2="680" ${w}/><circle cx="525" cy="340" r="91.5" ${w}/>`;
+ s+=`<rect x="885" y="138" width="165" height="404" ${w}/><rect x="995" y="248" width="55" height="184" ${w}/><rect x="0" y="138" width="165" height="404" ${w}/><rect x="0" y="248" width="55" height="184" ${w}/>`;
+ s+=`<rect x="1050" y="304" width="18" height="72" ${w}/><rect x="-18" y="304" width="18" height="72" ${w}/>`;
+ return s;
+}
+const recv=(k,offer)=>{const [a,b,c]=U(0);const z={front:[a-190,170,a-25,510],'12':[a+25,170,b-25,510],'23':[b+25,170,c-25,510],behind:[c+25,170,1040,510]}[k];const cx=(z[0]+z[2])/2,cy=340;
+ return opp()+Z(...z)+P(380,300,'a')+B(398,312)+(offer?`<circle cx="${cx}" cy="${cy}" r="32" fill="none" stroke="#fff" stroke-width="3"/>`+L(cx,cy-48,'!'):A(400,315,cx-22,cy-5))+P(cx,cy,'a');};
+const D={
+ units:()=>{const u=U(0);return poly()+u.map(VL).join('')+opp()+u.map((x,i)=>L(x,30,'유닛 '+(i+1))).join('');},
+ shape:()=>poly()+opp()+P(740,340,'a')+L(740,395,'안')+P(740,610,'a')+L(740,665,'밖'),
+ thirds:()=>[350,700].map(x=>VL(x,'#ffd84a')).join('')+L(175,330,'자기 진영 서드')+L(525,330,'미들 서드')+L(875,330,'파이널 서드')+L(525,620,'공격 방향 →'),
+ channels:()=>{const ys=[0,138,248,432,542,680],n=['왼쪽','왼쪽 하프','중앙','오른쪽 하프','오른쪽'];let s=VL(700,'#ffd84a');for(let i=0;i<5;i++)s+=`<rect x="700" y="${ys[i]}" width="350" height="${ys[i+1]-ys[i]}" fill="${i%2?'rgba(255,255,255,.12)':'rgba(255,216,74,.18)'}"/>`+L(860,(ys[i]+ys[i+1])/2+9,n[i]);return s+L(350,330,'공격 방향 →');},
+ 'recv-front':()=>recv('front'),'recv-12':()=>recv('12'),'recv-23':()=>recv('23'),'recv-behind':()=>recv('behind'),
+ 'offer-front':()=>recv('front',1),'offer-12':()=>recv('12',1),'offer-23':()=>recv('23',1),'offer-behind':()=>recv('behind',1),
+ 'mv-front':()=>opp()+P(380,340,'a')+B(398,350)+A(600,340,500,340,'run')+P(490,340,'a'),
+ 'mv-between':()=>poly()+opp()+A(610,210,735,320,'run')+P(750,340,'a')+P(400,330,'a')+B(418,340),
+ 'mv-in2out':()=>poly()+opp()+A(750,410,750,590,'run')+P(750,610,'a')+P(430,560,'a')+B(448,568),
+ 'mv-out2in':()=>poly()+opp()+A(750,620,750,440,'run')+P(750,420,'a')+P(430,340,'a')+B(448,350),
+ 'mv-behind':()=>opp()+VL(820)+A(790,340,925,350,'run')+P(945,350,'a')+P(620,340,'a')+B(638,350),
+ 'mv-fromfinal':()=>opp()+VL(820)+P(820,205,'a')+A(840,210,935,240,'run')+P(950,245,'a')+L(820,100,'같은 선상에서 출발'),
+ 'mv-frontfinal':()=>opp()+VL(820)+P(745,340,'a')+A(765,340,930,340,'run')+P(950,340,'a')+L(745,300,'앞에서 출발'),
+ 'mv-push':()=>OPP(0).filter(p=>!(p[0]==820&&p[1]==410)).map(p=>P(p[0],p[1],'o')).join('')+P(1015,340,'o')+Z(700,360,810,470,'rgba(255,255,255,.18)')+L(755,505,'생긴 공간')+A(820,370,935,370,'run')+P(950,370,'a')+A(840,415,930,415,'press')+P(930,430,'o'),
+ 'mv-comego':()=>opp()+VL(820)+`<path d="M820 300 L735 300 Q700 300 760 270 L930 250" fill="none" stroke-width="5" ${ST.run} marker-end="url(#my)"/>`+P(950,250,'a')+L(735,345,'내려왔다가 → 뒤로'),
+ 'mv-off2on':()=>opp()+VL(820,'#ffd84a')+L(830,690,'오프사이드 라인','middle')+P(890,340,'a')+A(870,340,800,340,'run')+P(785,340,'a')+L(890,300,'출발'),
+ 'pr-none':()=>P(500,340,'a')+B(520,350)+[[600,340],[560,250],[560,430],[420,340]].map(([x,y])=>A(520,345,x,y)).join('')+P(820,200,'o')+P(820,480,'o')+L(500,420,'자유로운 방향'),
+ 'pr-ind':()=>P(500,340,'a')+B(518,350)+Q(650,250,610,340,560,330,'press')+P(660,240,'o')+A(520,360,560,480)+L(560,530,'유도된 방향'),
+ 'pr-dir':()=>P(500,340,'a')+B(518,350)+A(640,330,545,342,'press')+P(655,330,'o')+L(560,280,'볼 경합 거리'),
+ pushon:()=>P(400,340,'a')+B(418,350)+P(620,250,'a')+A(760,250,650,250,'press')+P(775,250,'o')+L(700,210,'볼 없는 상대에게 접근'),
+ 'lb-through':()=>poly()+opp()+P(400,340,'a')+B(418,350)+A(420,345,735,340)+P(752,340,'a')+L(680,90,'유닛 1·2 통과'),
+ 'lb-around':()=>poly()+opp()+P(400,560,'a')+B(418,568)+Q(420,570,560,640,740,615)+P(755,612,'a')+L(600,690,'형태 바깥으로 우회'),
+ over:()=>opp()+P(400,340,'a')+B(418,350)+Q(420,340,680,40,925,300,'lob')+P(945,305,'a')+L(680,80,'유닛 위로 띄워 넘김'),
+ switch:()=>[138,248,432,542].map(y=>`<line x1="0" y1="${y}" x2="1050" y2="${y}" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="6 8"/>`).join('')+opp(-60)+P(420,80,'a')+B(438,92)+Q(440,95,560,330,450,585)+P(445,605,'a')+L(250,340,'세로 구역 2개 이상'),
+ crosses:()=>opp(90)+P(960,640,'a')+B(970,625)+Q(960,620,830,520,965,400)+Q(960,620,1060,520,930,330,'lob')+L(780,480,'인스윙','end')+L(860,290,'로프트','end')+P(940,320,'a'),
+ cutback:()=>opp(90)+P(1030,560,'a')+B(1035,545)+A(1020,545,925,410)+P(910,395,'a')+L(820,460,'엔드라인에서 뒤로'),
+ prog:()=>opp()+`<path d="M460 340 Q500 320 530 340 T600 340 T660 345" fill="none" stroke-width="5" ${ST.run} marker-end="url(#my)"/>`+P(440,340,'a')+P(675,345,'a')+B(692,352)+L(560,230,'볼을 몰고 유닛 1 통과'),
+ 'ph-high':()=>opp(-330)+P(1015,340,'o')+P(150,250,'a')+P(150,430,'a')+P(40,340,'a')+B(58,350)+A(230,270,175,255,'press')+A(230,410,175,425,'press')+L(525,330,'상대 진영에서 압박'),
+ 'ph-hblock':()=>opp(-230)+poly(-230)+L(525,640,'공격 하프에서 촘촘한 형태'),
+ 'ph-mid':()=>opp()+poly()+L(525,640,'미들 서드에서 촘촘한 형태'),
+ 'ph-low':()=>opp(85)+poly(85)+L(525,640,'자기 수비 서드에서 박스 보호'),
+ 'ph-build':()=>P(40,340,'a')+P(150,220,'a')+P(150,460,'a')+P(260,340,'a')+B(168,230)+A(165,230,245,330)+A(60,340,135,225)+L(200,600,'뒤에서부터 짧은 패스'),
+ 'ph-counter':()=>opp(-200)+P(430,340,'a')+B(448,350)+A(450,345,840,300)+A(470,520,860,480,'run')+P(875,480,'a')+P(855,300,'a')+L(700,610,'뒷공간으로 빠르게'),
+ 'ph-cp':()=>P(760,300,'o')+B(778,310)+[[650,220],[660,400],[860,200],[870,400]].map(([x,y])=>A(x,y,x+(760-x)*.7,y+(300-y)*.7,'run')+P(x,y,'a')).join('')+L(760,500,'잃은 즉시 되찾기'),
+ 'ph-rec':()=>P(700,300,'o')+B(718,310)+[[600,200],[650,420],[760,520]].map(([x,y])=>A(x,y,x-250,y,'run')+P(x,y,'a')).join('')+L(500,640,'← 자기 골문으로 복귀'),
+ dlh:()=>opp()+VL(820)+A(820,600,1040,600)+A(1040,600,830,600)+L(930,580,'수비 라인 높이')+A(560,80,815,80)+A(815,80,565,80)+L(690,60,'팀 길이'),
+ fte:()=>VL(700,'#ffd84a')+[70,193,340,487,610].map((y,i)=>A(560,y,760,y,i%2?'run':'pass')+P(780,y,'a')).join('')+L(900,40,'파이널 서드')+L(260,345,'5개 채널로 진입'),
+ fto:()=>P(600,340,'a')+B(618,350)+A(720,320,640,338,'press')+P(735,318,'o')+A(620,350,760,420)+`<path d="M745 405l30 30M775 405l-30 30" stroke="#ff8a75" stroke-width="6"/>`+P(790,430,'o')+L(700,520,'다음 터치에서 볼 상실'),
+ xg:()=>opp(90)+P(935,340,'a')+B(955,340)+A(960,340,1045,330)+L(935,300,'PK ≈ 0.7')+P(620,120,'a')+A(640,125,1045,310,'lob')+L(620,85,'먼 거리·좁은 각도 = 낮음')
+};
+const EXTRA={units:"상대 유닛 1·2·3",thirds:"경기장 3분할"};
+/* ---------- render list ---------- */
+const byCat=c=>T.filter(t=>t[0]==c);
+$('list').innerHTML=CATS.map(([id,h,lead])=>`<section class="cat" id="${id}"><h2>${h}</h2><p class="lead">${lead}</p>${id=='frame'?'<div class="flow">'+['오퍼링','움직임 유형','볼의 출처','받은 위치','받을 때 압박','볼로 한 행동','배급 시 압박','형태 관통 여부','공격 결과'].map(x=>`<div>${x}</div>`).join('')+'</div>':''}<div class="cards">${byCat(id).map(t=>{const dg=t[5]&&D[t[5]];return `<${dg?'button':'div'} class="card${dg?' dg':''}" data-id="${t[1]}" ${dg?`aria-label="${t[2]} 그림 보기"`:''}><div class="h"><b>${t[2]}</b><span class="en">${t[3]}</span>${t[6]=='n'?'<span class="tag n">명칭만 공개</span>':dg?'<span class="tag d">그림 보기</span>':''}</div><p>${t[4]}</p></${dg?'button':'div'}>`}).join('')}</div></section>`).join('');
+const NAVN={frame:'기본 구조',space:'공간·유닛',offer:'오퍼링',move:'움직임',recv:'받기·압박',dist:'배급',pen:'라인 브레이크',def:'수비',contest:'경합',gk:'골키퍼',phase:'경기 국면',efi:'EFI 지표',data:'통계 표기'};
+$('nav').innerHTML=CATS.map(([id])=>`<a href="#${id}">${NAVN[id]}</a>`).join('');
+$('nTerms').textContent=T.length;$('nDg').textContent=T.filter(t=>t[5]&&D[t[5]]).length;$('nCats').textContent=CATS.length;
+/* ---------- board ---------- */
+const CHIPS=['unit','shape','mv-behind','mv-push','linebreak','pr-dir','ph-hp','ph-lb'];
+const CHN={unit:'유닛',shape:'팀 형태',};
+$('chips').innerHTML=CHIPS.map(id=>{const t=T.find(x=>x[1]==id);return `<button data-c="${id}" aria-pressed="false">${CHN[id]||t[2]}</button>`}).join('');
+function show(id,scroll){
+ const t=T.find(x=>x[1]==id);if(!t||!D[t[5]])return;
+ try{S.innerHTML=field()+D[t[5]]();}catch(e){S.innerHTML=field();}
+ $('cT').textContent=t[2];$('cE').textContent=t[3];$('cD').textContent=t[4];
+ document.querySelectorAll('.card.on').forEach(c=>c.classList.remove('on'));
+ const c=document.querySelector(`.card[data-id="${id}"]`);if(c)c.classList.add('on');
+ document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==id));
+ if(scroll&&window.innerWidth<=960)$('board').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('list').addEventListener('click',e=>{const c=e.target.closest('.card.dg');if(c)show(c.dataset.id,true);});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.c);});
+show('unit');
+/* ---------- search ---------- */
+$('q').addEventListener('input',e=>{const v=e.target.value.trim().toLowerCase();let any=0;
+ document.querySelectorAll('section.cat').forEach(s=>{let n=0;s.querySelectorAll('.card').forEach(c=>{const hit=!v||c.textContent.toLowerCase().includes(v);c.style.display=hit?'':'none';if(hit)n++;});s.style.display=n?'':'none';any+=n;});
+ $('empty').style.display=any?'none':'block';});
+/* ---------- quiz ---------- */
+const POOL=T.filter(t=>t[6]!='n'&&!['off-ex','lb-ex','seq','stat','gk-style','mv-type'].includes(t[1]));
+let qi=0,ok=0,cur=null,done=false;
+const pick=(a,n)=>{const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r.slice(0,n);};
+function next(){
+ cur=pick(POOL,1)[0];done=false;
+ const same=POOL.filter(t=>t!==cur&&t[0]==cur[0]&&t[2]!=cur[2]);
+ const others=pick(same.length>=3?same:POOL.filter(t=>t!==cur),3);
+ const opts=pick([cur,...others],4);
+ $('qd').textContent=cur[4].replace(new RegExp(cur[2].split(' ')[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g'),'○○');
+ $('qo').innerHTML=opts.map(t=>`<button data-k="${t[1]}">${t[2]} <span style="opacity:.7;font-size:14px">${t[3]}</span></button>`).join('');
+}
+$('qo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||done)return;done=true;qi++;
+ const right=b.dataset.k==cur[1];if(right)ok++;
+ $('qo').querySelectorAll('button').forEach(x=>{if(x.dataset.k==cur[1])x.classList.add('ok');else if(x===b)x.classList.add('no');});
+ $('qs').textContent=`${ok} / ${qi} 정답`;});
+$('qn').addEventListener('click',next);
+next();
+/* ---------- 이어보기 · 학습 기록 ---------- */
+{
+const PAGE='fifa',KEY='ezra-learn-'+PAGE;
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const blank=()=>({done:{},last:null,quiz:{n:0,ok:0,streak:0,best:0},wrong:{},days:{},t:0});
+let st=blank();
+try{const raw=localStorage.getItem(KEY);if(raw)st=Object.assign(blank(),JSON.parse(raw));}catch(e){}
+let db=null,uid=null,timer=null,chain=Promise.resolve(),syncLabel='이 기기·이 브라우저에 저장됨';
+function merge(a,b){
+ const m=blank();
+ m.done=Object.assign({},a.done,b.done);
+ m.last=[a.last,b.last].filter(Boolean).sort((x,y)=>(y.t||0)-(x.t||0))[0]||null;
+ m.quiz=(a.quiz.n>=b.quiz.n?a.quiz:b.quiz);
+ m.wrong=Object.assign({},a.wrong);for(const k in b.wrong){if(!m.wrong[k]||(b.wrong[k].t||0)>(m.wrong[k].t||0))m.wrong[k]=b.wrong[k];}
+ m.days=Object.assign({},a.days);for(const k in b.days)m.days[k]=Math.max(m.days[k]||0,b.days[k]);
+ m.t=Math.max(a.t||0,b.t||0);return m;
+}
+function save(){
+ st.t=Date.now();
+ try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}
+ clearTimeout(timer);
+ if(db&&uid)timer=setTimeout(()=>{const body={json:JSON.stringify(st)};chain=chain.then(()=>db.doc('data/users/'+uid+'/progress-'+PAGE).set(body)).catch(()=>{});},1200);
+ render();
+}
+function bump(){const k=today();st.days[k]=(st.days[k]||0)+1;}
+function streak(){let n=0;const d=new Date();if(!st.days[today()])d.setDate(d.getDate()-1);
+ for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(st.days[k]){n++;d.setDate(d.getDate()-1);}else break;}return n;}
+/* panel */
+const css=document.createElement('style');
+css.textContent=`.prog{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px}
+.prog .row1{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;justify-content:space-between}
+.prog h3{font-size:22px}
+.prog .pct{font:400 34px/1 "Black Han Sans",sans-serif;color:var(--acc)}
+.pbar{height:12px;border-radius:6px;background:var(--line);margin:10px 0 12px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--green);border-radius:6px;transition:width .4s}
+.pstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:8px}
+.pstats div{font-size:13.5px;color:var(--mute)}.pstats b{display:block;font-size:20px;color:var(--ink);white-space:nowrap}
+.pbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pbtns button{font:500 15px "Noto Sans KR",sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.pbtns button.main{background:var(--green);border-color:var(--green);color:#fff}
+.pbtns button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.psync{font-size:13px;color:var(--mute);margin-top:10px}
+.wrong{margin-top:12px;display:none}.wrong.open{display:block}
+.wrong li{margin:0 0 10px;font-size:15px}.wrong li small{display:block;color:var(--mute)}
+.wrong ol{padding-left:20px;margin:6px 0 0}
+.card{position:relative;cursor:pointer}
+.card.done::after{content:"학습함";position:absolute;right:12px;bottom:10px;font-size:12px;font-weight:700;color:var(--acc)}
+.card.done{border-left:4px solid var(--green)}
+.toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;background:var(--deep);color:#fff;border-radius:14px;padding:10px 12px 10px 16px;box-shadow:0 6px 24px rgba(0,0,0,.25);width:min(560px,calc(100% - 24px));font-size:15px}
+.toast span{flex:1 1 12em}
+.toast button{font:500 15px "Noto Sans KR",sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:0;cursor:pointer}
+.toast .go{background:var(--yel);color:#10201a}.toast .x{background:transparent;color:#cfe3d6}
+h2 .cnt{font:500 14px "Noto Sans KR",sans-serif;color:var(--mute);margin-left:8px;white-space:nowrap}`;
+document.head.appendChild(css);
+const panel=document.createElement('div');panel.className='prog';panel.id='prog';
+panel.innerHTML=`<div class="row1"><h3>나의 학습 현황</h3><span class="pct" id="pPct">0%</span></div>
+<div class="pbar"><i id="pBar" style="width:0"></i></div>
+<div class="pstats"><div><b id="pDone">0</b>학습한 항목</div><div><b id="pToday">0</b>오늘 학습</div><div><b id="pStreak">0일</b>연속 학습</div><div><b id="pQuiz">-</b>퀴즈 정답률</div></div>
+<div class="pbtns"><button class="main" id="pResume" hidden></button><button id="pNext">안 본 항목으로</button><button id="pWrongBtn">오답 노트 0</button><button id="pReset">기록 초기화</button></div>
+<div class="wrong" id="pWrong"></div>
+<div class="psync" id="pSync"></div>`;
+const main=document.querySelector('main');main.insertBefore(panel,document.getElementById('list'));
+const cards=()=>[...document.querySelectorAll('#list .card[data-id]')];
+const title=c=>c.querySelector('b')?.textContent||'';
+function render(){
+ const cs=cards(),n=cs.length,d=cs.filter(c=>st.done[c.dataset.id]).length;
+ cs.forEach(c=>c.classList.toggle('done',!!st.done[c.dataset.id]));
+ document.querySelectorAll('section.cat').forEach(s=>{const sc=[...s.querySelectorAll('.card[data-id]')];if(!sc.length)return;let el=s.querySelector('h2 .cnt');if(!el){el=document.createElement('span');el.className='cnt';s.querySelector('h2').appendChild(el);}el.textContent=sc.filter(c=>st.done[c.dataset.id]).length+' / '+sc.length;});
+ const pct=n?Math.round(d/n*100):0;
+ document.getElementById('pPct').textContent=pct+'%';document.getElementById('pBar').style.width=pct+'%';
+ document.getElementById('pDone').textContent=d+' / '+n;
+ document.getElementById('pToday').textContent=(st.days[today()]||0)+'개';
+ document.getElementById('pStreak').textContent=streak()+'일';
+ document.getElementById('pQuiz').textContent=st.quiz.n?Math.round(st.quiz.ok/st.quiz.n*100)+'% ('+st.quiz.ok+'/'+st.quiz.n+')':'-';
+ const r=document.getElementById('pResume');
+ if(st.last&&document.querySelector(`.card[data-id="${CSS.escape(st.last.id)}"]`)){r.hidden=false;r.textContent='이어보기: '+st.last.title;}else r.hidden=true;
+ const w=Object.values(st.wrong).filter(x=>!x.fixed).sort((a,b)=>b.t-a.t);
+ document.getElementById('pWrongBtn').textContent='오답 노트 '+w.length;
+ const box=document.getElementById('pWrong');box.textContent='';
+ if(!w.length){const p=document.createElement('p');p.textContent='틀린 문제가 없습니다. 퀴즈에서 틀린 문제가 여기에 모입니다.';p.style.color='var(--mute)';box.appendChild(p);}
+ else{const ol=document.createElement('ol');w.forEach(x=>{const li=document.createElement('li');li.textContent=x.q;const s=document.createElement('small');s.textContent='정답: '+x.a+(x.why?' · '+x.why:'');li.appendChild(s);ol.appendChild(li);});box.appendChild(ol);}
+ document.getElementById('pSync').textContent=syncLabel+' · 마지막 학습 '+(st.t?new Date(st.t).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}):'없음');
+ const rb=document.getElementById('pReset');if(!rb.dataset.arm)rb.textContent='기록 초기화';
+}
+/* mark learned on card tap */
+document.getElementById('list').addEventListener('click',e=>{const c=e.target.closest('.card[data-id]');if(!c)return;
+ const id=c.dataset.id;if(!st.done[id]){st.done[id]=Date.now();bump();}
+ st.last={id,title:title(c),t:Date.now()};save();});
+/* resume */
+function go(id){const c=document.querySelector(`.card[data-id="${CSS.escape(id)}"]`);if(!c)return;
+ const s=c.closest('section.cat');if(s)s.style.display='';c.style.display='';
+ try{show(id);}catch(e){}
+ c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.add('on');}
+document.getElementById('pResume').addEventListener('click',()=>{if(st.last)go(st.last.id);});
+document.getElementById('pNext').addEventListener('click',()=>{const c=cards().find(c=>!st.done[c.dataset.id]);if(c)go(c.dataset.id);else document.getElementById('pNext').textContent='모두 학습했습니다';});
+document.getElementById('pWrongBtn').addEventListener('click',()=>document.getElementById('pWrong').classList.toggle('open'));
+document.getElementById('pReset').addEventListener('click',e=>{const b=e.currentTarget;
+ if(!b.dataset.arm){b.dataset.arm='1';b.textContent='한 번 더 누르면 초기화';setTimeout(()=>{delete b.dataset.arm;render();},4000);return;}
+ delete b.dataset.arm;st=blank();save();});
+/* quiz hook: runs after the page's own handler */
+const qo=document.getElementById('qo');
+if(qo)qo.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ setTimeout(()=>{if(b.dataset.counted)return;const ok=b.classList.contains('ok'),no=b.classList.contains('no');if(!ok&&!no)return;
+  qo.querySelectorAll('button').forEach(x=>x.dataset.counted='1');
+  const q=document.getElementById('qd').textContent.trim(),right=qo.querySelector('button.ok');
+  const why=document.getElementById('qw')?.textContent.replace(/^(정답!|오답\.)\s*/,'')||'';
+  st.quiz.n++;bump();
+  if(ok){st.quiz.ok++;st.quiz.streak++;st.quiz.best=Math.max(st.quiz.best,st.quiz.streak);if(st.wrong[q])st.wrong[q]=Object.assign({},st.wrong[q],{fixed:1,t:Date.now()});}
+  else{st.quiz.streak=0;st.wrong[q]={q,a:right?right.textContent.trim():'',why,t:Date.now()};}
+  save();},0);});
+render();
+/* storage check + resume toast */
+let canStore=true;try{localStorage.setItem(KEY+'-t','1');canStore=localStorage.getItem(KEY+'-t')==='1';localStorage.removeItem(KEY+'-t');}catch(e){canStore=false;}
+if(!canStore){syncLabel='이 화면에서는 기록이 저장되지 않습니다. 사파리·크롬에서 링크로 열어 주세요';render();}
+window.addEventListener('pagehide',()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}});
+let toasted=false;
+function showToast(){if(toasted||!st.last||!document.querySelector(`.card[data-id="${CSS.escape(st.last.id)}"]`))return;toasted=true;
+ const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');
+ const s=document.createElement('span');s.textContent='지난번 학습: '+st.last.title;
+ const g=document.createElement('button');g.className='go';g.textContent='이어보기';
+ const x=document.createElement('button');x.className='x';x.textContent='닫기';
+ g.addEventListener('click',()=>{go(st.last.id);t.remove();});x.addEventListener('click',()=>t.remove());
+ t.append(s,g,x);document.body.appendChild(t);
+}
+showToast();
+/* account sync (signed-in viewers) */
+(async()=>{try{
+ if(!window.claude?.use)return;
+ const u=await claude.use('user');const d=await claude.use('db');if(!u||!d)return;
+ const id=await u.id();if(!id)return;db=d;uid=id;
+ const snap=await Promise.race([d.doc('data/users/'+id+'/progress-'+PAGE).get(),new Promise((_,r)=>setTimeout(()=>r('timeout'),10000))]);
+ const remote=snap&&snap.exists?snap.data():null;
+ if(remote&&remote.json){try{st=merge(st,Object.assign(blank(),JSON.parse(remote.json)));}catch(e){}}
+ syncLabel='Claude 계정에 저장됨 · 껐다 켜도, 다른 기기에서도 이어보기';save();showToast();
+}catch(e){}})();
+}
+}
+</script>
+</body>
+</html>

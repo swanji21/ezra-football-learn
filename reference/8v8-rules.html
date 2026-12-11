@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8인제 축구 가이드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a youth coach's match-day handbook
+   IDEA the chalk board of an elementary club, drawn on a half-size 8-a-side pitch
+   PICTURE live 8-a-side pitch: tap a rule, comparison or formation and it is drawn
+   COLOUR pitch green board, deep green header, yellow (us), red (opponent), white chalk
+   TYPE Black Han Sans for titles + Noto Sans KR for text
+   LAYOUT laptop: sticky board left, rules and tables right; phone: title, board, chips, content */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1a11);--ink:light-dark(#10201a,#e9f2ec);--mute:light-dark(#4d5f56,#9fb5a8);--line:light-dark(#dce5df,#24392c);--card:light-dark(#f5f8f6,#11251a);--green:#16693a;--deep:#0d4a28;--yel:#ffd84a;--red:#e8452c;--acc:light-dark(#16693a,#7fd39e);--bar2:light-dark(#b9c8bf,#3a5646)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-inline:max(4vw,16px)}
+.top{background:var(--deep);color:#f2f7f3}
+.top .in{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end}
+.top h1{font-size:clamp(32px,5vw,52px)}
+.top p{margin:10px 0 0;max-width:62ch;color:#cfe3d6}
+.stats{display:flex;gap:28px;flex-wrap:wrap;justify-content:flex-end}
+.stats div{font-size:14px;color:#cfe3d6}.stats b{display:block;font:400 40px/1 "Black Han Sans",sans-serif;color:var(--yel);white-space:nowrap}
+.wrap{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;padding-inline:max(4vw,16px);padding-top:24px}
+.board{position:sticky;top:12px;align-self:start;background:var(--green);border-radius:14px;padding:14px;color:#fff}
+.fig{position:relative;aspect-ratio:740/540;width:100%}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{padding:14px 6px 4px}
+.cap h3{font-size:26px;color:#fff}
+.cap p{margin:8px 0 0;font-size:16px;color:#f0f7f2}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:#d7eadd;padding:4px 6px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:10px 6px 4px}
+.chips button{font:500 14px "Noto Sans KR",sans-serif;min-height:40px;padding:6px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;cursor:pointer}
+.chips button:hover,.chips button[aria-pressed=true]{background:#fff;color:var(--deep)}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.tools input{width:100%;font:16px "Noto Sans KR",sans-serif;padding:11px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.tools input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.nav{display:flex;gap:6px;overflow-x:auto;padding-top:8px;scrollbar-width:thin}
+.nav a{flex:none;font-size:14px;color:var(--mute);text-decoration:none;padding:6px 10px;border-radius:8px;border:1px solid var(--line);white-space:nowrap}
+.nav a:hover{color:var(--ink);border-color:var(--acc)}
+section.cat{padding:28px 0 8px}
+section.cat h2{font-size:clamp(22px,2.4vw,28px);margin-bottom:6px}
+section.cat .lead{color:var(--mute);margin:0 0 14px;font-size:15px}
+.cards{display:grid;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-align:left;font:inherit;color:inherit;width:100%}
+.card.dg{cursor:pointer}
+.card.dg:hover{border-color:var(--acc)}
+.card.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.card:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.card .h{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.card b{font-size:17px}
+.card .no{font:400 15px "Black Han Sans",sans-serif;color:var(--acc)}
+.card p{margin:6px 0 0;font-size:15.5px}
+.card ul{margin:8px 0 0;padding-left:18px;font-size:15px}
+.card li{margin:3px 0}
+.tag{font-size:12.5px;padding:1px 8px;border-radius:10px;margin-left:auto;white-space:nowrap}
+.tag.d{background:var(--green);color:#fff}
+.tag.k{background:var(--yel);color:#10201a}
+.tw{overflow-x:auto;margin-bottom:12px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--mute);font-weight:500}
+td:first-child{font-weight:700;white-space:nowrap}
+td.diff{color:var(--acc);font-weight:700}
+.bars{display:grid;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.bar .t{display:flex;justify-content:space-between;font-size:15px;font-weight:700}
+.bar .t span{color:var(--mute);font-weight:400;white-space:nowrap}
+.track{height:12px;border-radius:6px;margin-top:5px;background:transparent}
+.track i{display:block;height:100%;border-radius:6px}
+.k8{background:var(--green)}.k11{background:var(--bar2);margin-top:3px}
+.blegend{font-size:13px;color:var(--mute);display:flex;gap:16px}
+.blegend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.empty{color:var(--mute);padding:20px 0;display:none}
+.quiz{background:var(--deep);color:#f2f7f3;margin-top:40px}
+.quiz .in{max-width:900px;margin:0 auto}
+.quiz h2{font-size:clamp(26px,3vw,36px)}
+.qdef{font-size:18px;margin:16px 0 14px;min-height:3.2em}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts button,.qbar button{font:500 16px "Noto Sans KR",sans-serif;min-height:52px;padding:10px 14px;border-radius:10px;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;text-align:left}
+.opts button:hover{border-color:#fff}
+.opts button.ok{background:#2f9a5a;border-color:#2f9a5a}
+.opts button.no{background:#a83322;border-color:#a83322}
+.why{margin-top:12px;color:#d9eadf;min-height:1.6em}
+.qbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.qbar button{min-height:44px;text-align:center;background:var(--yel);color:#10201a;border-color:var(--yel)}
+.qbar span{color:#cfe3d6}
+footer{max-width:1320px;margin:0 auto;font-size:14px;color:var(--mute)}
+footer a{color:var(--acc)}
+svg .lab{font:700 17px "Noto Sans KR",sans-serif;fill:#fff;paint-order:stroke;stroke:#0d4a28;stroke-width:5px}
+@media(max-width:960px){.wrap{grid-template-columns:minmax(0,1fr)}.board{position:relative;top:0}.top .in{grid-template-columns:minmax(0,1fr)}.stats{justify-content:flex-start}}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}svg .lab{font-size:23px}.cap h3{font-size:22px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;white-space:normal;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:400;text-align:left}}
+@media(prefers-reduced-motion:no-preference){.run{animation:dash 1.2s linear infinite}}
+@keyframes dash{to{stroke-dashoffset:-30}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="in">
+<div><h1>8인제 축구 가이드</h1>
+<p>대한축구협회(KFA) 8인제 경기 규칙과 2026 초중고리그·i-League 운영 규정을 바탕으로, 초등부(U-12) 8대8 경기의 규격, 교체, 골키퍼 특별 규정, 지도자 규정을 정리했습니다. 11인제(IFAB 규칙)와 다른 점은 따로 표시했습니다.</p></div>
+<div class="stats"><div><b>8명</b>골키퍼 포함</div><div><b>25분×2</b>전·후반</div><div><b>4호</b>사용구</div></div>
+</div></header>
+
+<div class="wrap">
+<aside class="board" id="board" aria-label="전술판">
+<div class="fig"><svg id="pitch" viewBox="-30 -30 740 540" preserveAspectRatio="xMidYMid meet" role="img" aria-label="8인제 경기장 그림"></svg></div>
+<div class="legend"><span><i style="background:var(--yel)"></i>우리 팀(→)</span><span><i style="background:var(--red)"></i>상대 팀</span><span><i style="background:#fff"></i>볼</span></div>
+<div class="cap"><h3 id="cT"></h3><p id="cD"></p></div>
+<div class="chips" id="chips"></div>
+</aside>
+
+<main>
+<div class="tools">
+<input id="q" type="search" placeholder="검색 (예: 골킥, 교체, 7m, 승부차기, 코칭)" aria-label="검색">
+<nav class="nav"><a href="#why">왜 8인제인가</a><a href="#cmp">11인제와 비교</a><a href="#rules">8인제 규칙</a><a href="#gk">골키퍼 특별 규정</a><a href="#coach">지도자 규정</a><a href="#league">리그 운영</a><a href="#age">연령별 경기 형태</a><a href="#form">대형 예시</a><a href="#quiz">퀴즈</a></nav>
+</div>
+<div id="list"></div>
+<p class="empty" id="empty">검색과 일치하는 내용이 없습니다.</p>
+</main>
+</div>
+
+<section class="band quiz" id="quiz"><div class="in">
+<h2>8인제 경기, 이 상황은 어떻게 될까요</h2>
+<div class="qdef" id="qd"></div>
+<div class="opts" id="qo"></div>
+<div class="why" id="qw"></div>
+<div class="qbar"><button id="qn">다음 상황</button><span id="qs">0 / 0 정답</span></div>
+</div></section>
+
+<footer class="band">
+<p>KFA 문서를 요약한 학습용 자료입니다. 규칙 문서(2022.12)와 대회 운영 규정(2026)이 다를 때는 대회 규정이 우선하며, 지역 리그는 시간·규격을 조정할 수 있습니다. 출전 전 해당 대회 요강을 꼭 확인하세요. 그림의 박스 너비와 선수 배치는 예시입니다.</p>
+<p>출처: <a href="https://img.kfa.or.kr/data_rule/kfa_regulationofthe8vs8game_2022122601.pdf">KFA 8인제 경기 규칙(2022.12)</a> · <a href="https://img.kfa.or.kr/data_rule/youth_rule_2026_01.pdf">2026 전국 초중고 축구리그 운영규정</a> · <a href="https://img.kfa.or.kr/data_rule/ileague_regulation_2026_01.pdf">2026 i-League 경기규정</a> · <a href="https://www.jjan.kr/articleAmp/20181120655398">전북일보(2018) 8인제·11인제 비교 연구 보도</a> · <a href="https://www.theifab.com/laws/latest/">IFAB Laws of the Game 2026/27</a></p>
+</footer>
+
+<script>
+{
+const DATA=[["슈팅",1.2,0.7,"회"],["볼터치",27.2,20.1,"회"],["패스",14.1,9.2,"회"],["리시빙",10.3,6.1,"회"],["뛴 거리",2443,2329,"m"]];
+const CMP=[
+["선수 수","8명(GK 포함)","11명(GK 포함)",1],
+["경기 불가 인원","6명 미만","7명 미만",1],
+["경기장","62~68m × 46~50m","90~120m × 45~90m",1],
+["골대","5.7m × 2.15m","7.32m × 2.44m",1],
+["페널티 에어리어","12.5m","16.5m",1],
+["골 에어리어","4.5m","5.5m",1],
+["페널티 마크","8.5m","11m",1],
+["센터서클·프리킥·코너킥 거리","7m","9.15m",1],
+["스로인 거리","2m","2m",0],
+["볼","4호","5호",1],
+["경기 시간","25분×2(하루 2경기면 20분×2)","45분×2",1],
+["교체","교체 명단 10명, 수시·재교체, 심판 허가 불필요","5명, 3번 기회 + 하프타임",1],
+["심판","1심제(주심 1명)","주심 + 부심 2명 + 대기심 등",1],
+["킥오프 직접 골인","상대 골킥","득점 인정",1],
+["골킥","반드시 골키퍼가 찬다","누구나 찰 수 있다",1],
+["오프사이드","적용(FIFA 규칙 준용)","적용",0],
+["연장전","5분×2","15분×2",1],
+["승부차기","3명씩, 이후 1명씩 서든데스","5명씩, 이후 1명씩 서든데스",1]];
+const RULES=[
+["r1","경기장","8인제 구장은 성인 구장 1면에 2면을 설치하는 크기입니다. 부상 위험이 있는 표면은 쓸 수 없습니다.",["터치라인 62~68m, 골라인 46~50m (i-League U-12 기준 48m × 68m)","골대 5.7m × 2.15m","페널티 에어리어 12.5m, 골 에어리어 4.5m, 페널티 마크 8.5m","센터서클·페널티 아크 반경 7m, 코너아크 1m","교체 구역: 중앙선 기준 양쪽 3m"],"field"],
+["r2","볼","U-12(6학년 이하)는 4호 볼을 씁니다. 유소년이 안전하게 쓸 수 있는 재질이어야 합니다.",["2026 초등리그 공인구: 스타 폴라리스 NX2000(4호)"],""],
+["r3","선수의 수와 교체","양 팀 8명(골키퍼 1명 포함)이 기본입니다.",["6명 미만이면 경기를 시작할 수 없음","퇴장으로 5명이 되면 교체 선수 1명을 보충할 수 있고, 보충할 선수가 없으면 몰수패","교체 명단은 최대 10명(대회 규정으로 변경 가능), 경기 전 주심에게 전달","심판 허가 없이 언제든 자기 팀 교체 구역에서 교체, 나간 선수도 다시 출전 가능","교체 선수는 팀 조끼를 입고 벤치에 대기하다가 나가는 선수에게 조끼를 건네고 입장","골키퍼 교체는 경기가 멈췄을 때만, 골키퍼↔필드 선수 포지션 변경은 주심에게 미리 통보"],"sub"],
+["r4","선수의 장비","두 팀과 골키퍼는 서로, 그리고 심판과 구별되는 색을 입어야 합니다.",["정강이 보호대 필수","머리·얼굴·무릎·팔 보호대, 골키퍼 모자, 스포츠 안경 허용","주심이 경기 전에 선수와 교체 선수의 장비를 검사"],""],
+["r5","심판","2023년부터 8인제 이하 모든 경기는 1심제(주심 1명)로 진행합니다.",["2심제일 때는 본부석 가까운 쪽이 주심, 먼 쪽이 2주심이며 견해가 다르면 주심 판정이 우선"],""],
+["r6","경기 시간","전반 25분, 후반 25분이 본경기입니다.",["하루 경기 수에 따라 20분×2 또는 15분×2로 줄일 수 있음(대회 규정에 명시)","2026 초등리그: 한 팀이 하루 2경기면 두 경기 모두 20분×2 가능","하프타임 10분 전후, 15분 초과 불가","주심은 코칭 시간 등을 포함해 추가시간을 줌"],""],
+["r7","경기 시작과 재개","킥오프는 어느 방향으로든 찰 수 있습니다.",["킥오프한 볼이 그대로 상대 골에 들어가면 상대 골킥(11인제와 다름)","골 에어리어 안에서 경기가 멈추면 골 에어리어 라인 위에서 드롭볼"],"kickoff"],
+["r8","볼 인·아웃","볼 전체가 터치라인·골라인을 완전히 넘거나 주심이 멈추면 아웃입니다.",["골포스트·크로스바·코너 깃대에 맞고 안에 남으면 인플레이","볼이 심판에 맞고 골인, 유망한 공격 시작, 소유 팀 변경이 되면 드롭볼"],""],
+["r9","경기 결과 결정","볼 전체가 골포스트 사이, 크로스바 아래로 골라인을 넘으면 득점입니다.",["연장전: 전·후반 5분, 휴식 5분 이내","승부차기: 각 팀 3명, 그래도 같으면 1명씩 추가","대회별(예: 시도대항전) 방식은 따로 공지될 수 있음"],"pk"],
+["r10","오프사이드","FIFA 경기규칙을 준용합니다. i-League도 U-12(8인제)에는 적용하고 4·6인제에는 적용하지 않습니다.",["하프라인 기준, 볼과 뒤에서 두 번째 수비수보다 앞서 있고 플레이에 관여하면 반칙"],"offside"],
+["r11","스로인","상대 선수는 스로인 지점에서 2m 이상 떨어져야 합니다.",["나머지 방법은 FIFA 규칙과 같음(양손, 머리 뒤에서 위로)"],"throw"],
+["r12","프리킥 · 코너킥","볼이 인플레이될 때까지 상대는 7m 이상 떨어져야 합니다.",["프리킥: 볼에서 7m 이상","코너킥: 코너 에어리어에서 7m 이상"],"fk"],
+["r13","기타","8인제 규칙에 없는 내용은 FIFA(IFAB) 경기 규칙을 따릅니다.",["페널티킥 방법, 반칙과 징계, 골키퍼 손 사용 등은 IFAB 규칙 그대로"],""]];
+const GK=[
+["g1","골킥은 반드시 골키퍼가 찬다","Goal kick by the goalkeeper","필드 선수는 골킥을 찰 수 없습니다. 골키퍼의 발 기술과 빌드업 참여를 키우려는 규정입니다.","gk"],
+["g2","골키퍼 재개 시 같은 팀은 박스 안에서 받아도 된다","In play inside the area","골키퍼가 페널티 에어리어 안에서 골킥·프리킥으로 재개해 볼이 명백히 움직이면 인플레이입니다. 같은 팀 필드 선수는 페널티 에어리어 안에서 바로 볼을 받을 수 있습니다.","gk"],
+["g3","박스 안 골키퍼의 볼은 바로 하프라인을 못 넘는다","Halfway line rule","골키퍼가 페널티 에어리어 안에서 처리해 내보낸 볼은, 다른 선수에게 닿기 전에는 하프라인을 넘을 수 없습니다(i-League 2026 제16조). 롱킥 대신 짧은 빌드업을 유도하는 규정입니다.","gk-no"],
+["g4","박스 밖 골키퍼의 터치는 제한이 없다","Goalkeeper outside the area","골키퍼가 페널티 에어리어 밖에서 터치한 볼은 하프라인을 넘을 수 있습니다.","gk-out"],
+["g5","필드 선수의 볼은 어디서든 하프라인을 넘을 수 있다","Field players","필드 선수가 터치한 볼은 페널티 에어리어 안팎과 관계없이 다른 선수의 터치 없이 하프라인을 넘을 수 있습니다.","field-ok"],
+["g6","위반 시 재개는 대회 요강을 확인한다","Restart after a breach","KFA 8인제 규칙과 i-League 규정에는 하프라인 규정 위반 시 재개 방법이 적혀 있지 않습니다. 지역 리그운영본부나 대회 요강에서 확인해야 합니다.",""]];
+const COACH=[
+["c1","허용되는 지도","Allowed","경기 전 지도, 교체할 때 지도, 하프타임 지도, 격려와 칭찬, 포지션 변경 지도, 볼을 갖지 않은 선수에 대한 포지셔닝 코칭(지속·반복은 불가)."],
+["c2","금지되는 행위","Not allowed","선수에게 위압감을 주거나 비난하거나 욕설하는 행위, 그리고 지속적이고 반복적인 경기 중 지시."],
+["c3","위반 시 절차","Sanctions","경기감독관 판단으로 1차 구두 주의, 2차 벤치 착석 금지와 기술지역 추방. 추방은 볼이 아웃일 때 심판 협조로 잠시 멈추고 시행하며, 추방된 지도자는 하프타임을 포함해 경기 끝까지 지도할 수 없습니다."],
+["c4","불응하면 몰수","Forfeit","추방 조치에 3분 안에 따르지 않으면 기권으로 보고 그 경기를 몰수합니다. 추방 뒤에도 지도하면 공정위원회에 회부합니다. 조치는 해당 경기에만 적용됩니다."]];
+const LEAGUE=[
+["명단 제출","경기 60분 전까지 선발 8명 + 교체 10명(18명), 전원 KFA 등록증 지참·장비 검사"],
+["몰수 기준","15분 전까지 미도착, 등록증 소지자 6명 미만, 경기 중 6명 미만, 명단 외·미등록 선수 출전"],
+["경고 누적","처음 3회 누적 시 다음 1경기 출전 정지, 이후 2회마다 1경기"],
+["퇴장","경고 2회 퇴장·직접 퇴장 모두 다음 1경기 출전 정지(사유에 따라 추가 가능)"],
+["리그 연계","권역리그 경고는 시도대항전에 이어지지 않고, 최종전 퇴장은 이어짐"],
+["쿨링 브레이크","경기 60분 전 WBGT 30℃ 전후일 때 적용, 25분 경기는 시작 15분 전후 1회, 3분 이내"],
+["재경기","순연 후 재경기는 교체 3회, 10명 이내"],
+["분할팀","2026년부터 분할팀 간 지도자·임원 중복 신청 불가, 2027년부터 팀당 6학년 최소 10명"]];
+const AGE=[["U-6 · U-8","4인제","15m × 20m","3호","적용 안 함"],["U-10","6인제","28m × 40m","4호","적용 안 함"],["U-12","8인제","48m × 68m","4호","적용"]];
+const FORM=[
+["f331","3-3-1","수비 3명이 폭을 지키고, 미드필드 3명이 중앙과 측면을 함께 맡는 균형형입니다.",[[130,110],[130,240],[130,370],[240,110],[240,240],[240,370],[320,240]]],
+["f232","2-3-2","센터백 2명 위에 미드필드 3명, 투톱으로 전방 숫자를 늘린 공격형입니다.",[[130,160],[130,320],[230,90],[230,240],[230,390],[310,180],[310,300]]],
+["f322","3-2-2","수비 3명과 수비형 미드필더 2명으로 중앙을 두텁게 하고 투톱을 둡니다.",[[130,110],[130,240],[130,370],[220,170],[220,310],[310,180],[310,300]]],
+["f241","2-4-1","센터백 2명, 미드필드 4명으로 측면을 넓게 쓰고 원톱을 둡니다.",[[130,170],[130,310],[220,70],[220,190],[220,290],[220,410],[315,240]]]];
+const QZ=[
+["8인제 경기에서 프리킥 때 상대 수비벽은 볼에서 얼마나 떨어져야 할까?",["2m","4m","7m","9.15m"],2,"8인제는 프리킥·코너킥 모두 7m입니다(11인제는 9.15m)."],
+["킥오프한 볼이 아무도 건드리지 않고 상대 골문에 들어갔다.",["득점","상대 골킥","킥오프 다시","상대 코너킥"],1,"KFA 8인제 규칙에서는 상대 골킥입니다. 11인제(IFAB)에서는 득점이 인정됩니다."],
+["골킥을 수비수가 차려고 한다.",["가능하다","골키퍼만 찰 수 있다","주심 허락이 있으면 가능","코너킥으로 바뀐다"],1,"8인제 특별 규정상 골킥은 반드시 골키퍼가 찹니다."],
+["골키퍼가 페널티 에어리어 안에서 찬 볼이 아무에게도 닿지 않고 하프라인을 넘었다.",["허용","규정 위반","득점 기회면 허용","2심제일 때만 위반"],1,"박스 안 골키퍼의 볼은 다른 선수에게 닿기 전에는 하프라인을 넘을 수 없습니다. 재개 방법은 대회 요강을 확인하세요."],
+["센터백이 자기 페널티 에어리어 안에서 길게 찬 볼이 하프라인을 넘었다.",["위반","허용","간접 프리킥","골킥"],1,"필드 선수의 볼은 페널티 에어리어 안팎과 관계없이 하프라인을 넘을 수 있습니다."],
+["교체되어 나간 선수가 후반에 다시 들어가고 싶다.",["불가","가능(재교체)","하프타임에만 가능","주심 허가 필요"],1,"8인제는 수시 교체와 재교체가 원칙이며 심판 허가도 필요 없습니다."],
+["골키퍼를 교체하려면?",["언제든 조끼 전달로","경기가 멈췄을 때만","하프타임에만","교체 불가"],1,"골키퍼 교체는 경기가 중단된 후에만 가능합니다."],
+["퇴장으로 한 팀이 5명이 되었다. 교체 선수가 남아 있다.",["몰수패","1명을 보충할 수 있다","그대로 진행","2명을 보충"],1,"KFA 8인제 규칙상 퇴장으로 5명이 되면 교체 선수 1명을 보충할 수 있고, 보충할 선수가 없으면 몰수패입니다."],
+["8인제 페널티 마크는 골라인에서 몇 m일까?",["7m","8.5m","9.15m","11m"],1,"8인제 페널티 마크는 8.5m, 페널티 에어리어는 12.5m입니다."],
+["지도자가 경기 내내 볼 가진 선수에게 계속 지시를 외쳤다. 두 번째 위반이다.",["구두 주의","벤치 착석 금지·기술지역 추방","경고 카드","몰수패"],1,"1차 구두 주의, 2차 벤치 착석 금지와 기술지역 추방입니다. 3분 내 불응하면 몰수입니다."],
+["8인제 승부차기는 먼저 몇 명씩 찰까?",["1명","3명","5명","8명"],1,"KFA 8인제 규칙은 3명씩, 이후 1명씩 승부가 날 때까지입니다(대회별 공지 확인)."],
+["골 에어리어 안에서 주심이 부상으로 경기를 멈췄다. 드롭볼 위치는?",["멈춘 지점","골 에어리어 라인 위","페널티 마크","센터 마크"],1,"골 에어리어 안에서 멈추면 골 에어리어 라인 위에서 드롭볼로 재개합니다."]];
+
+const $=id=>document.getElementById(id);
+const S=$('pitch');
+/* ---------- pitch 68m x 48m, 1m = 10 units, attack to the right ---------- */
+const W=680,H=480,cy=240;
+const P=(x,y,t)=>`<circle cx="${x}" cy="${y}" r="13" fill="${t=='o'?'#e8452c':'#ffd84a'}" stroke="#0d4a28" stroke-width="3"/>`;
+const B=(x,y)=>`<circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="#111" stroke-width="2"/>`;
+const ST={run:'stroke="#ffd84a" stroke-dasharray="10 8" class="run"',pass:'stroke="#fff"',m:'stroke="#ffd84a"',bad:'stroke="#ff8a75" stroke-dasharray="4 8"'};
+const MK={run:'my',pass:'mw',m:'my',bad:'mr'};
+const A=(x1,y1,x2,y2,k='pass')=>`<path d="M${x1} ${y1}L${x2} ${y2}" fill="none" stroke-width="4" ${ST[k]} marker-end="url(#${MK[k]})"/>`;
+const Q=(x1,y1,cx,cy2,x2,y2,k='pass')=>`<path d="M${x1} ${y1}Q${cx} ${cy2} ${x2} ${y2}" fill="none" stroke-width="4" ${ST[k]} marker-end="url(#${MK[k]})"/>`;
+const DM=(x1,y1,x2,y2)=>A(x1,y1,x2,y2,'m')+A(x2,y2,x1,y1,'m');
+const L=(x,y,t,a='middle')=>`<text class="lab" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const C=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="rgba(255,216,74,.12)" stroke="#ffd84a" stroke-width="3" stroke-dasharray="8 6"/>`;
+const ZR=(x,y,w,h,f='rgba(232,69,44,.2)')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="#ff9d8c" stroke-width="3" stroke-dasharray="8 6"/>`;
+const HL=(c='#ffd84a')=>`<line x1="340" y1="0" x2="340" y2="480" stroke="${c}" stroke-width="4" stroke-dasharray="12 8"/>`;
+const X=(x,y)=>`<path d="M${x-12} ${y-12}l24 24M${x+12} ${y-12}l-24 24" stroke="#ff8a75" stroke-width="6"/>`;
+const mk=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`;
+function field(){
+ let s=`<defs>${mk('mw','#fff')}${mk('my','#ffd84a')}${mk('mr','#ff8a75')}</defs>`;
+ for(let i=0;i<8;i++)s+=`<rect x="${i*85}" y="0" width="85" height="480" fill="${i%2?'#1a7a43':'#1d8549'}"/>`;
+ const w='fill="none" stroke="rgba(255,255,255,.8)" stroke-width="3"';
+ s+=`<rect x="0" y="0" width="${W}" height="${H}" ${w}/><line x1="340" y1="0" x2="340" y2="480" ${w}/><circle cx="340" cy="240" r="70" ${w}/><circle cx="340" cy="240" r="3" fill="#fff"/>`;
+ s+=`<rect x="0" y="90" width="125" height="300" ${w}/><rect x="0" y="165" width="45" height="150" ${w}/><rect x="555" y="90" width="125" height="300" ${w}/><rect x="635" y="165" width="45" height="150" ${w}/>`;
+ s+=`<path d="M125 183A70 70 0 0 1 125 297M555 183A70 70 0 0 0 555 297" ${w}/><circle cx="85" cy="240" r="3" fill="#fff"/><circle cx="595" cy="240" r="3" fill="#fff"/>`;
+ s+=`<path d="M670 0A10 10 0 0 0 680 10M680 470A10 10 0 0 0 670 480M0 10A10 10 0 0 0 10 0M10 480A10 10 0 0 0 0 470" ${w}/>`;
+ s+=`<rect x="680" y="211" width="14" height="57" ${w}/><rect x="-14" y="211" width="14" height="57" ${w}/>`;
+ s+=`<line x1="310" y1="480" x2="310" y2="494" ${w}/><line x1="370" y1="480" x2="370" y2="494" ${w}/>`;
+ return s;
+}
+const D={
+ field:()=>DM(555,420,680,420)+L(617,410,'12.5m')+DM(635,140,680,140)+L(657,128,'4.5')+DM(595,240,680,240)+L(630,230,'8.5m')+DM(340,240,410,240)+L(375,228,'7m')+DM(0,505,680,505)+L(340,497,'터치라인 62~68m')+L(20,30,'골라인 46~50m','start')+L(670,340,'골대 5.7 × 2.15m','end'),
+ sub:()=>`<rect x="310" y="470" width="60" height="20" fill="rgba(255,216,74,.55)"/>`+P(300,497,'a')+P(380,465,'a')+A(385,450,430,380,'run')+L(20,420,'교체 구역: 중앙선 양쪽 3m','start')+L(20,445,'나가는 선수에게 조끼를 건네고 입장','start'),
+ kickoff:()=>C(340,240,70)+B(340,240)+P(325,215,'a')+P(250,120,'a')+P(250,360,'a')+P(430,170,'o')+P(430,310,'o')+L(340,150,'상대는 7m 밖')+Q(345,240,520,120,680,235,'bad')+L(520,90,'그대로 골인 → 상대 골킥'),
+ pk:()=>ZR(555,90,125,300)+B(595,240)+P(580,240,'a')+P(678,240,'o')+P(520,180,'a')+P(520,300,'o')+L(600,70,'페널티 마크 8.5m'),
+ offside:()=>`<line x1="520" y1="0" x2="520" y2="480" stroke="#ffd84a" stroke-width="4" stroke-dasharray="12 8"/>`+P(520,160,'o')+P(665,240,'o')+P(560,280,'a')+L(565,325,'오프사이드 위치')+P(380,300,'a')+B(394,306)+A(395,300,545,282)+L(520,470,'뒤에서 두 번째 수비수','middle'),
+ throw:()=>B(300,0)+P(300,-4,'a')+C(300,0,20)+L(345,52,'상대는 2m 이상','start')+P(320,40,'o')+P(220,110,'a')+A(296,10,232,98),
+ fk:()=>B(450,240)+P(435,240,'a')+[218,240,262].map(y=>P(520,y,'o')).join('')+C(450,240,70)+L(450,155,'7m')+P(665,240,'o')+`<path d="M680 0A70 70 0 0 1 610 0" fill="rgba(255,216,74,.12)" stroke="#ffd84a" stroke-width="3" stroke-dasharray="8 6"/>`+L(600,30,'코너킥도 7m','end'),
+ gk:()=>P(645,240,'o').replace('#e8452c','#ffd84a')+B(625,240)+P(590,170,'a')+P(590,320,'a')+A(625,235,600,180)+L(600,120,'박스 안에서 바로 받아도 됨')+L(530,420,'골킥은 골키퍼만','middle'),
+ 'gk-no':()=>HL()+P(30,240,'a')+B(45,240)+Q(50,235,200,40,430,200,'bad')+X(430,200)+L(420,250,'다른 선수에게 닿기 전에는 불가')+A(50,245,160,330)+P(172,340,'a')+L(190,390,'짧게 연결은 가능'),
+ 'gk-out':()=>HL()+ZR(0,90,125,300,'rgba(255,255,255,.08)')+P(165,240,'a')+B(180,240)+A(185,238,450,200)+P(462,198,'a')+L(170,300,'박스 밖 터치는 제한 없음'),
+ 'field-ok':()=>HL()+P(90,330,'a')+B(105,330)+A(110,325,440,170)+P(452,165,'a')+L(120,380,'필드 선수는 박스 안에서도 가능','start')
+};
+const formDg=f=>()=>P(30,240,'a')+f[3].map(([x,y])=>P(x,y,'a')).join('')+L(220,465,f[1]+' (골키퍼 + 7명)');
+FORM.forEach(f=>D[f[0]]=formDg(f));
+/* ---------- render ---------- */
+const card=(id,title,body,dg,pre='',tag='')=>`<${dg?'button':'div'} class="card${dg?' dg':''}" data-id="${id}"><div class="h">${pre}<b>${title}</b>${tag||(dg?'<span class="tag d">그림 보기</span>':'')}</div>${body}</${dg?'button':'div'}>`;
+const mx=Math.max;
+let h=`<section class="cat" id="why"><h2>8인제는 한 선수가 볼을 만지는 횟수를 늘린다</h2><p class="lead">KFA가 2017년 파주NFC에서 같은 유소년 선수들로 비교한 결과(선수 1인당, 언론 보도 기준)입니다. 2019년부터 초등리그에 본격 도입되었습니다.</p><div class="bars"><div class="blegend"><span><i style="background:var(--green)"></i>8인제</span><span><i style="background:var(--bar2)"></i>11인제</span></div>${DATA.map(d=>`<div class="bar"><div class="t">${d[0]}<span>${d[1].toLocaleString()}${d[3]} vs ${d[2].toLocaleString()}${d[3]} · +${Math.round((d[1]/d[2]-1)*100)}%</span></div><div class="track"><i class="k8" style="width:${d[1]/mx(d[1],d[2])*100}%"></i><i class="k11" style="width:${d[2]/mx(d[1],d[2])*100}%"></i></div></div>`).join('')}</div></section>`;
+h+=`<section class="cat" id="cmp"><h2>경기장과 거리 숫자가 11인제와 거의 다 다르다</h2><p class="lead">초록색 굵은 글씨는 11인제와 다른 항목입니다.</p><div class="tw"><table class="stack"><thead><tr><th>항목</th><th>8인제 (KFA)</th><th>11인제 (IFAB)</th></tr></thead><tbody>${CMP.map(r=>`<tr class="row"><td>${r[0]}</td><td class="${r[3]?'diff':''}">${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div></section>`;
+h+=`<section class="cat" id="rules"><h2>KFA 8인제 규칙은 13개 조항으로 정리된다</h2><p class="lead">KFA 8인제 경기 규칙(2022.12 개정본)과 2026 대회 규정을 합쳐 조항별로 정리했습니다.</p><div class="cards">${RULES.map((r,i)=>card(r[0],r[1],`<p>${r[2]}</p><ul>${r[3].map(x=>`<li>${x}</li>`).join('')}</ul>`,r[4],`<span class="no">${i+1}조</span>`)).join('')}</div></section>`;
+h+=`<section class="cat" id="gk"><h2>골키퍼 특별 규정은 짧은 빌드업을 유도한다</h2><p class="lead">‘유소년 기술발전 특별규정’과 i-League 2026 제16·17조의 내용입니다. 11인제에는 없는 8인제만의 규칙입니다.</p><div class="cards">${GK.map(g=>card(g[0],g[1],`<p>${g[3]}</p>`,g[4],'',g[4]?'':'<span class="tag k">확인 필요</span>')).join('')}</div></section>`;
+h+=`<section class="cat" id="coach"><h2>경기 중 지도는 격려와 짧은 위치 조정만 허용된다</h2><p class="lead">아이들이 스스로 판단하며 뛰게 하려는 취지의 규정입니다.</p><div class="cards">${COACH.map(c=>card(c[0],c[1],`<p>${c[3]}</p>`,'')).join('')}</div></section>`;
+h+=`<section class="cat" id="league"><h2>2026 초등리그는 6명 미만이면 몰수로 처리한다</h2><p class="lead">2026 전국 초중고 축구리그 운영규정 중 초등부에 해당하는 운영 기준입니다.</p><div class="tw"><table class="stack"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody>${LEAGUE.map(r=>`<tr class="row"><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div></section>`;
+h+=`<section class="cat" id="age"><h2>8인제는 4인제·6인제 다음 단계다</h2><p class="lead">2026 i-League 기준 연령별 경기 형태입니다. 모두 1심제, 휴식 10분 이내이며 지역에 따라 조정될 수 있습니다.</p><div class="tw"><table class="stack"><thead><tr><th>연령</th><th>형태</th><th>경기장</th><th>볼</th><th>오프사이드</th></tr></thead><tbody>${AGE.map(r=>`<tr class="row">${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`;
+h+=`<section class="cat" id="form"><h2>8인제 대형은 골키퍼 + 7명을 세 줄로 나눈다</h2><p class="lead">규칙이 아니라 현장에서 자주 쓰는 대형 예시입니다. 카드를 누르면 배치가 그려집니다.</p><div class="cards">${FORM.map(f=>card(f[0],f[1],`<p>${f[2]}</p>`,1,'','<span class="tag d">배치 보기</span>')).join('')}</div></section>`;
+$('list').innerHTML=h;
+document.querySelectorAll('.stack td').forEach(c=>{c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex].textContent;});
+/* ---------- board ---------- */
+const ALL=[...RULES.map((r,i)=>[r[0],`${i+1}조 ${r[1]}`,r[2],r[4]]),...GK.map(g=>[g[0],g[1],g[3],g[4]]),...FORM.map(f=>[f[0],'대형 예시 '+f[1],f[2],f[0]])];
+const CH=[['r1','경기장'],['r3','교체 구역'],['g3','GK 하프라인'],['g5','필드 선수'],['r12','7m 거리'],['r7','킥오프'],['r10','오프사이드'],['f331','3-3-1']];
+$('chips').innerHTML=CH.map(([id,t])=>`<button data-c="${id}" aria-pressed="false">${t}</button>`).join('');
+function show(id,scroll){
+ const t=ALL.find(x=>x[0]==id);if(!t||!D[t[3]])return;
+ try{S.innerHTML=field()+D[t[3]]();}catch(e){S.innerHTML=field();}
+ $('cT').textContent=t[1];$('cD').textContent=t[2];
+ document.querySelectorAll('.card.on').forEach(c=>c.classList.remove('on'));
+ const c=document.querySelector(`.card[data-id="${id}"]`);if(c)c.classList.add('on');
+ document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==id));
+ if(scroll&&window.innerWidth<=960)$('board').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('list').addEventListener('click',e=>{const c=e.target.closest('.card.dg');if(c)show(c.dataset.id,true);});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.c);});
+show('r1');
+/* ---------- search ---------- */
+$('q').addEventListener('input',e=>{const v=e.target.value.trim().toLowerCase();let any=0;
+ document.querySelectorAll('section.cat').forEach(s=>{let n=0;s.querySelectorAll('.card,tr.row,.bar').forEach(c=>{const hit=!v||c.textContent.toLowerCase().includes(v);c.style.display=hit?'':'none';if(hit)n++;});s.style.display=n?'':'none';any+=n;});
+ $('empty').style.display=any?'none':'block';});
+/* ---------- quiz ---------- */
+let order=[],qi=0,ok=0,cur=null,done=false;
+const shuffle=a=>{const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;};
+function next(){if(!order.length)order=shuffle(QZ);cur=order.pop();done=false;$('qw').textContent='';$('qd').textContent=cur[0];$('qo').innerHTML=cur[1].map((o,i)=>`<button data-i="${i}">${o}</button>`).join('');}
+$('qo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||done)return;done=true;qi++;
+ const right=+b.dataset.i==cur[2];if(right)ok++;
+ $('qo').querySelectorAll('button').forEach(x=>{if(+x.dataset.i==cur[2])x.classList.add('ok');else if(x===b)x.classList.add('no');});
+ $('qw').textContent=(right?'정답! ':'오답. ')+cur[3];$('qs').textContent=`${ok} / ${qi} 정답`;});
+$('qn').addEventListener('click',next);
+next();
+/* ---------- 이어보기 · 학습 기록 ---------- */
+{
+const PAGE='8v8',KEY='ezra-learn-'+PAGE;
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const blank=()=>({done:{},last:null,quiz:{n:0,ok:0,streak:0,best:0},wrong:{},days:{},t:0});
+let st=blank();
+try{const raw=localStorage.getItem(KEY);if(raw)st=Object.assign(blank(),JSON.parse(raw));}catch(e){}
+let db=null,uid=null,timer=null,chain=Promise.resolve(),syncLabel='이 기기·이 브라우저에 저장됨';
+function merge(a,b){
+ const m=blank();
+ m.done=Object.assign({},a.done,b.done);
+ m.last=[a.last,b.last].filter(Boolean).sort((x,y)=>(y.t||0)-(x.t||0))[0]||null;
+ m.quiz=(a.quiz.n>=b.quiz.n?a.quiz:b.quiz);
+ m.wrong=Object.assign({},a.wrong);for(const k in b.wrong){if(!m.wrong[k]||(b.wrong[k].t||0)>(m.wrong[k].t||0))m.wrong[k]=b.wrong[k];}
+ m.days=Object.assign({},a.days);for(const k in b.days)m.days[k]=Math.max(m.days[k]||0,b.days[k]);
+ m.t=Math.max(a.t||0,b.t||0);return m;
+}
+function save(){
+ st.t=Date.now();
+ try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}
+ clearTimeout(timer);
+ if(db&&uid)timer=setTimeout(()=>{const body={json:JSON.stringify(st)};chain=chain.then(()=>db.doc('data/users/'+uid+'/progress-'+PAGE).set(body)).catch(()=>{});},1200);
+ render();
+}
+function bump(){const k=today();st.days[k]=(st.days[k]||0)+1;}
+function streak(){let n=0;const d=new Date();if(!st.days[today()])d.setDate(d.getDate()-1);
+ for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(st.days[k]){n++;d.setDate(d.getDate()-1);}else break;}return n;}
+/* panel */
+const css=document.createElement('style');
+css.textContent=`.prog{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px}
+.prog .row1{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;justify-content:space-between}
+.prog h3{font-size:22px}
+.prog .pct{font:400 34px/1 "Black Han Sans",sans-serif;color:var(--acc)}
+.pbar{height:12px;border-radius:6px;background:var(--line);margin:10px 0 12px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--green);border-radius:6px;transition:width .4s}
+.pstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:8px}
+.pstats div{font-size:13.5px;color:var(--mute)}.pstats b{display:block;font-size:20px;color:var(--ink);white-space:nowrap}
+.pbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pbtns button{font:500 15px "Noto Sans KR",sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.pbtns button.main{background:var(--green);border-color:var(--green);color:#fff}
+.pbtns button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.psync{font-size:13px;color:var(--mute);margin-top:10px}
+.wrong{margin-top:12px;display:none}.wrong.open{display:block}
+.wrong li{margin:0 0 10px;font-size:15px}.wrong li small{display:block;color:var(--mute)}
+.wrong ol{padding-left:20px;margin:6px 0 0}
+.card{position:relative;cursor:pointer}
+.card.done::after{content:"학습함";position:absolute;right:12px;bottom:10px;font-size:12px;font-weight:700;color:var(--acc)}
+.card.done{border-left:4px solid var(--green)}
+.toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;background:var(--deep);color:#fff;border-radius:14px;padding:10px 12px 10px 16px;box-shadow:0 6px 24px rgba(0,0,0,.25);width:min(560px,calc(100% - 24px));font-size:15px}
+.toast span{flex:1 1 12em}
+.toast button{font:500 15px "Noto Sans KR",sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:0;cursor:pointer}
+.toast .go{background:var(--yel);color:#10201a}.toast .x{background:transparent;color:#cfe3d6}
+h2 .cnt{font:500 14px "Noto Sans KR",sans-serif;color:var(--mute);margin-left:8px;white-space:nowrap}`;
+document.head.appendChild(css);
+const panel=document.createElement('div');panel.className='prog';panel.id='prog';
+panel.innerHTML=`<div class="row1"><h3>나의 학습 현황</h3><span class="pct" id="pPct">0%</span></div>
+<div class="pbar"><i id="pBar" style="width:0"></i></div>
+<div class="pstats"><div><b id="pDone">0</b>학습한 항목</div><div><b id="pToday">0</b>오늘 학습</div><div><b id="pStreak">0일</b>연속 학습</div><div><b id="pQuiz">-</b>퀴즈 정답률</div></div>
+<div class="pbtns"><button class="main" id="pResume" hidden></button><button id="pNext">안 본 항목으로</button><button id="pWrongBtn">오답 노트 0</button><button id="pReset">기록 초기화</button></div>
+<div class="wrong" id="pWrong"></div>
+<div class="psync" id="pSync"></div>`;
+const main=document.querySelector('main');main.insertBefore(panel,document.getElementById('list'));
+const cards=()=>[...document.querySelectorAll('#list .card[data-id]')];
+const title=c=>c.querySelector('b')?.textContent||'';
+function render(){
+ const cs=cards(),n=cs.length,d=cs.filter(c=>st.done[c.dataset.id]).length;
+ cs.forEach(c=>c.classList.toggle('done',!!st.done[c.dataset.id]));
+ document.querySelectorAll('section.cat').forEach(s=>{const sc=[...s.querySelectorAll('.card[data-id]')];if(!sc.length)return;let el=s.querySelector('h2 .cnt');if(!el){el=document.createElement('span');el.className='cnt';s.querySelector('h2').appendChild(el);}el.textContent=sc.filter(c=>st.done[c.dataset.id]).length+' / '+sc.length;});
+ const pct=n?Math.round(d/n*100):0;
+ document.getElementById('pPct').textContent=pct+'%';document.getElementById('pBar').style.width=pct+'%';
+ document.getElementById('pDone').textContent=d+' / '+n;
+ document.getElementById('pToday').textContent=(st.days[today()]||0)+'개';
+ document.getElementById('pStreak').textContent=streak()+'일';
+ document.getElementById('pQuiz').textContent=st.quiz.n?Math.round(st.quiz.ok/st.quiz.n*100)+'% ('+st.quiz.ok+'/'+st.quiz.n+')':'-';
+ const r=document.getElementById('pResume');
+ if(st.last&&document.querySelector(`.card[data-id="${CSS.escape(st.last.id)}"]`)){r.hidden=false;r.textContent='이어보기: '+st.last.title;}else r.hidden=true;
+ const w=Object.values(st.wrong).filter(x=>!x.fixed).sort((a,b)=>b.t-a.t);
+ document.getElementById('pWrongBtn').textContent='오답 노트 '+w.length;
+ const box=document.getElementById('pWrong');box.textContent='';
+ if(!w.length){const p=document.createElement('p');p.textContent='틀린 문제가 없습니다. 퀴즈에서 틀린 문제가 여기에 모입니다.';p.style.color='var(--mute)';box.appendChild(p);}
+ else{const ol=document.createElement('ol');w.forEach(x=>{const li=document.createElement('li');li.textContent=x.q;const s=document.createElement('small');s.textContent='정답: '+x.a+(x.why?' · '+x.why:'');li.appendChild(s);ol.appendChild(li);});box.appendChild(ol);}
+ document.getElementById('pSync').textContent=syncLabel+' · 마지막 학습 '+(st.t?new Date(st.t).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}):'없음');
+ const rb=document.getElementById('pReset');if(!rb.dataset.arm)rb.textContent='기록 초기화';
+}
+/* mark learned on card tap */
+document.getElementById('list').addEventListener('click',e=>{const c=e.target.closest('.card[data-id]');if(!c)return;
+ const id=c.dataset.id;if(!st.done[id]){st.done[id]=Date.now();bump();}
+ st.last={id,title:title(c),t:Date.now()};save();});
+/* resume */
+function go(id){const c=document.querySelector(`.card[data-id="${CSS.escape(id)}"]`);if(!c)return;
+ const s=c.closest('section.cat');if(s)s.style.display='';c.style.display='';
+ try{show(id);}catch(e){}
+ c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.add('on');}
+document.getElementById('pResume').addEventListener('click',()=>{if(st.last)go(st.last.id);});
+document.getElementById('pNext').addEventListener('click',()=>{const c=cards().find(c=>!st.done[c.dataset.id]);if(c)go(c.dataset.id);else document.getElementById('pNext').textContent='모두 학습했습니다';});
+document.getElementById('pWrongBtn').addEventListener('click',()=>document.getElementById('pWrong').classList.toggle('open'));
+document.getElementById('pReset').addEventListener('click',e=>{const b=e.currentTarget;
+ if(!b.dataset.arm){b.dataset.arm='1';b.textContent='한 번 더 누르면 초기화';setTimeout(()=>{delete b.dataset.arm;render();},4000);return;}
+ delete b.dataset.arm;st=blank();save();});
+/* quiz hook: runs after the page's own handler */
+const qo=document.getElementById('qo');
+if(qo)qo.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ setTimeout(()=>{if(b.dataset.counted)return;const ok=b.classList.contains('ok'),no=b.classList.contains('no');if(!ok&&!no)return;
+  qo.querySelectorAll('button').forEach(x=>x.dataset.counted='1');
+  const q=document.getElementById('qd').textContent.trim(),right=qo.querySelector('button.ok');
+  const why=document.getElementById('qw')?.textContent.replace(/^(정답!|오답\.)\s*/,'')||'';
+  st.quiz.n++;bump();
+  if(ok){st.quiz.ok++;st.quiz.streak++;st.quiz.best=Math.max(st.quiz.best,st.quiz.streak);if(st.wrong[q])st.wrong[q]=Object.assign({},st.wrong[q],{fixed:1,t:Date.now()});}
+  else{st.quiz.streak=0;st.wrong[q]={q,a:right?right.textContent.trim():'',why,t:Date.now()};}
+  save();},0);});
+render();
+/* storage check + resume toast */
+let canStore=true;try{localStorage.setItem(KEY+'-t','1');canStore=localStorage.getItem(KEY+'-t')==='1';localStorage.removeItem(KEY+'-t');}catch(e){canStore=false;}
+if(!canStore){syncLabel='이 화면에서는 기록이 저장되지 않습니다. 사파리·크롬에서 링크로 열어 주세요';render();}
+window.addEventListener('pagehide',()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}});
+let toasted=false;
+function showToast(){if(toasted||!st.last||!document.querySelector(`.card[data-id="${CSS.escape(st.last.id)}"]`))return;toasted=true;
+ const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');
+ const s=document.createElement('span');s.textContent='지난번 학습: '+st.last.title;
+ const g=document.createElement('button');g.className='go';g.textContent='이어보기';
+ const x=document.createElement('button');x.className='x';x.textContent='닫기';
+ g.addEventListener('click',()=>{go(st.last.id);t.remove();});x.addEventListener('click',()=>t.remove());
+ t.append(s,g,x);document.body.appendChild(t);
+}
+showToast();
+/* account sync (signed-in viewers) */
+(async()=>{try{
+ if(!window.claude?.use)return;
+ const u=await claude.use('user');const d=await claude.use('db');if(!u||!d)return;
+ const id=await u.id();if(!id)return;db=d;uid=id;
+ const snap=await Promise.race([d.doc('data/users/'+id+'/progress-'+PAGE).get(),new Promise((_,r)=>setTimeout(()=>r('timeout'),10000))]);
+ const remote=snap&&snap.exists?snap.data():null;
+ if(remote&&remote.json){try{st=merge(st,Object.assign(blank(),JSON.parse(remote.json)));}catch(e){}}
+ syncLabel='Claude 계정에 저장됨 · 껐다 켜도, 다른 기기에서도 이어보기';save();showToast();
+}catch(e){}})();
+}
+}
+</script>
+</body>
+</html>
