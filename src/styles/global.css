@@ -47,7 +47,7 @@ h2 .cnt{font:500 14px "Noto Sans KR",sans-serif;color:var(--mute);margin-left:8p
 .card.dg:hover{border-color:var(--acc)}
 .card.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
 .card:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.card.done{border-left:4px solid var(--green)}
+.card.done{border-left:4px solid var(--green);padding-bottom:34px}
 .card.done::after{content:"학습함";position:absolute;right:12px;bottom:10px;font-size:12px;font-weight:700;color:var(--acc)}
 .card .h{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
 .card b{font-size:17px}
@@ -203,3 +203,19 @@ svg.eight .lab{font-size:17px;stroke-width:5px}
 .install-btns{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
 .toast.update{bottom:calc(var(--tabh) + env(safe-area-inset-bottom,0px) + 84px)}
 .loading{min-height:60vh}
+
+/* ---------- 발음 듣기 ---------- */
+.cap .en{display:block}
+.say{position:relative;display:inline-grid;place-items:center;width:30px;height:30px;margin:-6px 2px -6px 6px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--acc);cursor:pointer;vertical-align:middle}
+.say::after{content:"";position:absolute;inset:-8px}
+.say:hover,.say.on{background:var(--green);border-color:var(--green);color:#fff}
+.say:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.say.fail{color:var(--mute)}
+.say svg{display:block}
+.cap .say{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
+.cap .say:hover,.cap .say.on{background:var(--yel);border-color:var(--yel);color:#10201a}
+.cap .say:focus-visible{outline-color:#fff}
+
+/* ---------- 폰: 카드 안에 펼친 그림 ---------- */
+.card-pitch{margin:10px -6px 4px;padding:8px;border-radius:10px;background:var(--green);color:#fff;scroll-margin-top:170px;scroll-margin-bottom:calc(var(--tabh) + env(safe-area-inset-bottom,0px) + 12px)}
+.card-pitch .legend{gap:4px 14px;padding:6px 4px 0}

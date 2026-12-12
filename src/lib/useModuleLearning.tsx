@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { useLocation, useNavigate } from 'react-router-dom';
 import type { ModuleKey } from '../content/types';
 import { ITEMS } from '../content/registry';
@@ -11,7 +12,7 @@ import { shuffle } from './quiz';
 import { smooth } from '../components/Tools';
 
 interface View {
-  show: (id: string, scroll?: boolean) => boolean;
+  tap: (id: string) => void;
 }
 
 /**
@@ -24,8 +25,21 @@ export function useModuleLearning(m: ModuleKey, v: View, makeNormal: () => QQues
 
   const onCard = useCallback(
     (id: string) => {
-      v.show(id, true);
-      markLearned(m, id, titles[id] ?? id);
+      const card = document.querySelector(`.card[data-id="${CSS.escape(id)}"]`);
+      const top = card?.getBoundingClientRect().top ?? 0;
+      flushSync(() => {
+        v.tap(id);
+        markLearned(m, id, titles[id] ?? id);
+      });
+      if (!card) return;
+      // 위쪽 학습 현황의 높이가 바뀌어도 누른 카드는 화면의 제자리에 둔다
+      const moved = card.getBoundingClientRect().top - top;
+      if (Math.abs(moved) > 1) window.scrollBy({ top: moved, behavior: 'instant' });
+      // 펼친 그림이 화면 아래로 잘릴 때만 보일 만큼 올린다
+      // (위의 제자리 맞춤이 끝난 다음 프레임에 해야 부드러운 스크롤이 취소되지 않는다)
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => card.querySelector('.card-pitch')?.scrollIntoView({ behavior: smooth(), block: 'nearest' })),
+      );
     },
     [m, v, titles],
   );

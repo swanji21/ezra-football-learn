@@ -1,4 +1,5 @@
 import type { ReactNode, Ref } from 'react';
+import EnName from './EnName';
 import Pitch, { type FieldKind } from './Pitch';
 import type { PitchVariant } from '../diagrams/field';
 import type { Chip } from '../content/types';
@@ -32,7 +33,7 @@ export default function Board({ ref, variant, field, diagrams, item, legend, chi
       <div className="legend">{legend}</div>
       <div className="cap" aria-live="polite">
         <h3>{item?.title}</h3>
-        {item?.en !== undefined && <div className="en">{item.en}</div>}
+        {item?.en !== undefined && <EnName en={item.en} />}
         <p>{item?.desc}</p>
       </div>
       <div className="chips">

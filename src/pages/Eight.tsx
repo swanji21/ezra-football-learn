@@ -1,6 +1,7 @@
 import { useCallback, useRef } from 'react';
 import ModuleHeader from '../components/ModuleHeader';
 import Board, { Key, type BoardItem } from '../components/Board';
+import { CardPitchContext } from '../components/CardPitch';
 import Card, { Tag } from '../components/Card';
 import Tools from '../components/Tools';
 import Quiz from '../components/Quiz';
@@ -24,6 +25,14 @@ const BOARD: Record<string, BoardItem> = {
 const CMP_HEAD = ['항목', '8인제 (KFA)', '11인제 (IFAB)'];
 const studyLine = (d: (typeof STUDY)[number]) =>
   `${d.k8.toLocaleString()}${d.unit} vs ${d.k11.toLocaleString()}${d.unit} · +${Math.round((d.k8 / d.k11 - 1) * 100)}%`;
+
+const LEGEND = (
+  <>
+    <Key color="var(--yel)">우리 팀(→)</Key>
+    <Key color="var(--red)">상대 팀</Key>
+    <Key color="#fff">볼</Key>
+  </>
+);
 
 export default function Eight() {
   const v = useModuleView(BOARD, EIGHT_FIRST);
@@ -63,15 +72,12 @@ export default function Eight() {
           diagrams={EIGHT_DIAGRAMS}
           item={v.item}
           label="8인제 경기장 그림"
-          legend={<>
-            <Key color="var(--yel)">우리 팀(→)</Key>
-            <Key color="var(--red)">상대 팀</Key>
-            <Key color="#fff">볼</Key>
-          </>}
+          legend={LEGEND}
           chips={EIGHT_CHIPS}
           active={v.sel}
           onChip={(id) => show(id)}
         />
+        <CardPitchContext value={{ narrow: v.narrow, opened: v.opened, items: BOARD, diagrams: EIGHT_DIAGRAMS, variant: 'eight', field: 'eight', legend: LEGEND }}>
         <main>
           <Tools
             query={v.query}
@@ -190,6 +196,7 @@ export default function Eight() {
 
           {!any && <p className="empty">검색과 일치하는 내용이 없습니다.</p>}
         </main>
+        </CardPitchContext>
       </div>
 
       <Quiz key={L.quiz.key} title="8인제 경기, 이 상황은 어떻게 될까요" nextLabel="다음 상황" make={L.quiz.make} onAnswer={L.quiz.onAnswer} mode={L.quiz.mode} endText={L.quiz.endText} extra={L.quiz.extra} showWhy />

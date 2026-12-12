@@ -1,6 +1,8 @@
 import { useCallback, useRef } from 'react';
 import ModuleHeader from '../components/ModuleHeader';
 import Board, { Key, type BoardItem } from '../components/Board';
+import EnName from '../components/EnName';
+import { CardPitchContext } from '../components/CardPitch';
 import Card, { Tag } from '../components/Card';
 import Tools from '../components/Tools';
 import Quiz from '../components/Quiz';
@@ -26,6 +28,15 @@ const RESTART_HEAD = ['재개', '직접 득점', '상대 거리', '오프사이�
 /** 원본 탭 태그: 대회 선택 > 2026/27 > 그림 보기 */
 const tagOf = (dg: string, t?: 'opt' | 'new') =>
   t === 'opt' ? <Tag kind="opt">대회 선택</Tag> : t === 'new' ? <Tag kind="new">2026/27</Tag> : dg ? <Tag kind="d">그림 보기</Tag> : null;
+
+const LEGEND = (
+  <>
+    <Key color="var(--yel)">공격 팀(→)</Key>
+    <Key color="var(--red)">수비 팀</Key>
+    <Key color="#111" border>심판</Key>
+    <Key color="#fff">볼</Key>
+  </>
+);
 
 export default function Laws() {
   const v = useModuleView(BOARD, LAWS_FIRST);
@@ -64,16 +75,12 @@ export default function Laws() {
           diagrams={LAWS_DIAGRAMS}
           item={v.item}
           label="선택한 규칙을 그린 축구장"
-          legend={<>
-            <Key color="var(--yel)">공격 팀(→)</Key>
-            <Key color="var(--red)">수비 팀</Key>
-            <Key color="#111" border>심판</Key>
-            <Key color="#fff">볼</Key>
-          </>}
+          legend={LEGEND}
           chips={LAWS_CHIPS}
           active={v.sel}
           onChip={(id) => show(id)}
         />
+        <CardPitchContext value={{ narrow: v.narrow, opened: v.opened, items: BOARD, diagrams: LAWS_DIAGRAMS, variant: 'full', field: 'laws', legend: LEGEND }}>
         <main>
           <Tools
             query={v.query}
@@ -130,7 +137,7 @@ export default function Laws() {
                   {sev.map((s) => (
                     <div key={s.ko}>
                       <b>{s.ko}</b>
-                      <span>{s.en}</span>
+                      <EnName en={s.en} />
                       <p style={{ margin: '6px 0 0', fontSize: 15 }}>{s.desc}</p>
                       <div className="r">{s.color && <i style={{ background: s.color }} />}{s.result}</div>
                     </div>
@@ -163,6 +170,7 @@ export default function Laws() {
 
           {!any && <p className="empty">검색과 일치하는 내용이 없습니다.</p>}
         </main>
+        </CardPitchContext>
       </div>
 
       <Quiz key={L.quiz.key} title="이 상황, 주심은 어떻게 판정할까요" nextLabel="다음 상황" make={L.quiz.make} onAnswer={L.quiz.onAnswer} mode={L.quiz.mode} endText={L.quiz.endText} extra={L.quiz.extra} showWhy />

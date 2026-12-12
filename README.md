@@ -37,6 +37,7 @@ EZRA Football Manager와 같은 Firebase 프로젝트 `ezra-fm`을 씁니다.
 - `src/diagrams/*.ts` — 전술판 그림(원본 좌표 그대로). `npm run check`로 원본과 비교합니다.
 - `src/lib/progress/` — 학습 기록: `model.ts`(모양·병합 규칙), `store.ts`(기기 저장 ↔ Firestore 동기화)
 - `src/lib/auth.ts`, `firebase.ts` — 로그인(Firebase는 첫 화면 뒤 따로 불러옴)
+- `src/lib/speak.ts` — 영어 이름 발음 듣기(기기 내장 음성, `speakable()`이 화면 표기를 읽을 말로 다듬음)
 - `scripts/build-fonts.mjs` — 앱에서 쓰는 글자만 담은 폰트(woff2) 생성, 빌드 때 자동 실행
 - `scripts/make-icons.mjs` — `assets/logo-source.webp`로 아이콘 전부 생성(`npm run icons`)
 - `firestore.rules` — Firestore 보안 규칙(Firebase 콘솔에 게시)

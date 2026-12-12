@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import ModuleHeader from '../components/ModuleHeader';
 import Board, { Key, type BoardItem } from '../components/Board';
+import { CardPitchContext } from '../components/CardPitch';
 import Card, { Tag } from '../components/Card';
 import Tools from '../components/Tools';
 import Quiz from '../components/Quiz';
@@ -17,6 +18,14 @@ const BOARD: Record<string, BoardItem> = Object.fromEntries(FIFA_TERMS.map((t) =
 const CHIPS = FIFA_CHIPS.map((c) => ({ id: c.id, label: c.label ?? FIFA_TERMS.find((t) => t.id === c.id)!.ko }));
 const N_DG = FIFA_TERMS.filter((t) => t.dg).length;
 
+
+const LEGEND = (
+  <>
+    <Key color="var(--yel)">우리 팀(→ 공격 방향)</Key>
+    <Key color="var(--red)">상대 팀</Key>
+    <Key color="#fff">볼·패스</Key>
+  </>
+);
 
 export default function Fifa() {
   const v = useModuleView(BOARD, FIFA_FIRST);
@@ -50,15 +59,12 @@ export default function Fifa() {
           diagrams={FIFA_DIAGRAMS}
           item={v.item}
           label="선택한 용어를 그린 축구장"
-          legend={<>
-            <Key color="var(--yel)">우리 팀(→ 공격 방향)</Key>
-            <Key color="var(--red)">상대 팀</Key>
-            <Key color="#fff">볼·패스</Key>
-          </>}
+          legend={LEGEND}
           chips={CHIPS}
           active={v.sel}
           onChip={(id) => show(id)}
         />
+        <CardPitchContext value={{ narrow: v.narrow, opened: v.opened, items: BOARD, diagrams: FIFA_DIAGRAMS, variant: 'full', field: 'fifa', legend: LEGEND }}>
         <main>
           <Tools
             query={v.query}
@@ -100,6 +106,7 @@ export default function Fifa() {
           )}
           {!any && <p className="empty">검색과 일치하는 용어가 없습니다.</p>}
         </main>
+        </CardPitchContext>
       </div>
 
       <Quiz key={L.quiz.key} make={L.quiz.make} onAnswer={L.quiz.onAnswer} mode={L.quiz.mode} endText={L.quiz.endText} extra={L.quiz.extra} title="정의를 보고 용어를 맞혀 보세요" nextLabel="다음 문제" />
